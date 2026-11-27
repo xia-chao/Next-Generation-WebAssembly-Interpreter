@@ -1,0 +1,41 @@
+# Next-Generation WebAssembly Interpreter：Phase 0 实验工作区。
+# 新 crate 创建后显式登记成员，并继承 workspace.package 与 workspace.lints。
+[workspace]
+resolver = "2"
+members = ["crates/ngwi-logger", "crates/ngwi-lab", "crates/ngwi-interpreter", "crates/ngwi-native"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.98"
+license = "MIT"
+description = "Research on startup latency, execution throughput, and memory in a pure WebAssembly interpreter"
+
+# 按实际实现需要添加依赖；基线引擎的版本、feature 与解释执行模式由实验锁定。
+[workspace.dependencies]
+ngwi-logger = { version = "0.1.0", path = "crates/ngwi-logger" }
+clap = { version = "4.6", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+wat = "1"
+wasmi = { version = "=2.0.0", default-features = false, features = ["stable", "std", "validate", "portable-dispatch"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "allow"
+unused_crate_dependencies = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+clone_on_ref_ptr = "deny"

@@ -1,0 +1,24 @@
+[package]
+name = "ngwi-native"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Experimental bounded AArch64 native leaf compiler"
+
+[dependencies]
+thiserror.workspace = true
+
+# 用户明确授权仅平台模块的原生内存与调用边界；其他模块另以 forbid 固定禁令。
+[lints.rust]
+unsafe_code = "deny"
+unused_crate_dependencies = "warn"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+clone_on_ref_ptr = "deny"

@@ -1,0 +1,1 @@
+(module (func (export "run") (param $n i32) (result i32) (local $i i32) loop $loop block (result i32) local.get $i i32.const 1 i32.add end local.set $i local.get $i local.get $n i32.lt_u br_if $loop end local.get $i))

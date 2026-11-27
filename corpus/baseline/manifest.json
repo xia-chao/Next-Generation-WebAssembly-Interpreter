@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "engine": {"name": "wasmi", "version": "2.0.0", "source": "registry-wasmi", "compilation": "eager", "dispatch": "portable"},
+  "defaults": {"entry": "run", "fuel": 100000, "repetitions": 2, "samples_per_mode": 10, "warmup": 2},
+  "cases": [
+    {"id":"arithmetic", "domain":"integer", "file":"../smoke/arithmetic.wat", "args":[], "expected":{"status":"returned","value":42}},
+    {"id":"wrapping", "domain":"integer", "file":"wrapping.wat", "args":[], "expected":{"status":"returned","value":-2147483648}},
+    {"id":"shift-masked", "domain":"integer", "file":"shift.wat", "args":[], "expected":{"status":"returned","value":1}},
+    {"id":"unsigned-divide", "domain":"integer", "file":"unsigned-divide.wat", "args":[], "expected":{"status":"returned","value":2147483647}},
+    {"id":"branch-negative", "domain":"control", "file":"branch.wat", "args":[-1], "expected":{"status":"returned","value":-1}},
+    {"id":"branch-zero", "domain":"control", "file":"branch.wat", "args":[0], "expected":{"status":"returned","value":0}},
+    {"id":"branch-positive", "domain":"control", "file":"branch.wat", "args":[7], "expected":{"status":"returned","value":1}},
+    {"id":"sum-zero", "domain":"control", "file":"../smoke/sum.wat", "args":[0], "expected":{"status":"returned","value":0}},
+    {"id":"sum-hundred", "domain":"control", "file":"../smoke/sum.wat", "args":[100], "expected":{"status":"returned","value":5050}},
+    {"id":"direct-call", "domain":"calls", "file":"direct-call.wat", "args":[35], "expected":{"status":"returned","value":42}},
+    {"id":"recursive-call", "domain":"calls", "file":"recursive-call.wat", "args":[5], "expected":{"status":"returned","value":120}},
+    {"id":"indirect-call", "domain":"calls", "file":"indirect-call.wat", "args":[7], "expected":{"status":"returned","value":49}},
+    {"id":"memory", "domain":"memory", "file":"../smoke/memory.wat", "args":[], "expected":{"status":"returned","value":42}},
+    {"id":"memory-boundary", "domain":"memory", "file":"memory-boundary.wat", "args":[], "expected":{"status":"returned","value":42}},
+    {"id":"memory-grow", "domain":"memory", "file":"memory-grow.wat", "args":[], "expected":{"status":"returned","value":1}},
+    {"id":"memory-grow-failed", "domain":"memory", "file":"memory-grow-failed.wat", "args":[], "expected":{"status":"returned","value":-1}},
+    {"id":"memory-out-of-bounds", "domain":"trap", "file":"../smoke/out-of-bounds.wat", "args":[], "expected":{"status":"trapped","code":"MemoryOutOfBounds"}},
+    {"id":"divide-by-zero", "domain":"trap", "file":"../smoke/divide-by-zero.wat", "args":[], "expected":{"status":"trapped","code":"IntegerDivisionByZero"}},
+    {"id":"signed-overflow", "domain":"trap", "file":"signed-overflow.wat", "args":[], "expected":{"status":"trapped","code":"IntegerOverflow"}},
+    {"id":"fuel-exhaustion", "domain":"trap", "file":"../smoke/infinite-loop.wat", "args":[], "fuel":1000, "expected":{"status":"trapped","code":"OutOfFuel"}},
+    {"id":"unsupported-float", "domain":"unsupported", "file":"unsupported-float.wat", "args":[], "expected":{"status":"rejected","stage":"validation"}}
+  ]
+}

@@ -1,0 +1,23 @@
+# 依赖审计策略；实际引入依赖后按许可证与安全审计结果调整。
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = []
+
+[licenses]
+version = 2
+# unicode-ident 的许可证表达式要求额外保留 Unicode-3.0 的版权与许可通知。
+allow = ["MIT", "Apache-2.0", "Unicode-3.0"]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+highlight = "all"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

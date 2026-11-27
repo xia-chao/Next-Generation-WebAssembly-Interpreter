@@ -1,0 +1,19 @@
+[package]
+name = "ngwi-lab"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Functional Wasmi reference runner for interpreter development"
+
+[dependencies]
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+wasmi.workspace = true
+wat.workspace = true
+
+[lints]
+workspace = true

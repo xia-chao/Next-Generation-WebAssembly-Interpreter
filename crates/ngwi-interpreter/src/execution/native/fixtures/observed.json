@@ -1,0 +1,2173 @@
+{
+  "provenance": "144 actual T0 invocations with implementation Trace; original events archived in jit-foundation-20261005",
+  "programs": {
+    "a9b341a11fad605935431d09561f8eeb9c3a4f2fe38e5682bad99818790625f1": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.add end))",
+    "e8930dbe1ce2ec95ed23590f20e7a891bad5a0258506a358aac4b3bebe50fbdf": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.sub end))",
+    "49038634b4da99563fd8fc01dc4230906aeefc3e87586a5b693defceae9052dc": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.mul end))",
+    "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.div_s end))",
+    "b870bfcfcfb7e8539845d65a9e8b59f696149661644be68cc08368b91dee94a7": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.div_u end))",
+    "49b473e45fb33c762f3ba8d7af9345c408f8c91d6be188ce7798f3aabfcc10ad": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.rem_s end))",
+    "5d35b42db9490bbbfd2fee269d6f841ab0e1976a39e6d92c20630ee3c52de16d": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.rem_u end))",
+    "db15591c7c2d656ce616088f9d6c546698c6b1323f1e053ea73d17cb85249b63": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.and end))",
+    "4aacaac7e3bf4688ec3d6837c88a775dc29dd1c60da5843aaf2552a3aa52bf4e": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.or end))",
+    "50558257c0469ef478d00fb99e9aca8045aedafe9d9ef49d22cd37aa2d8bbb67": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.xor end))",
+    "680017e556c3d7c5efc13e5e59c258345c859abb10acea5aac675b4c1af68fc2": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.shl end))",
+    "0d8610456eb1e5bbaab8ecf8530f86303b8120e7c2fe6d04333ba23e3ff83e9a": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.shr_s end))",
+    "59c39072960ed687ce8d443e9944895ddb36669368e18577eda091e26f5336ea": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.shr_u end))",
+    "782e229e0557e22cda72ff9aeda45d00245091300716b0feea871829789cc911": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.rotl end))",
+    "4ffbd0207c8c74930ebd6453ee149fd1b462b061b71bc71305ba154f9ea34b42": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.rotr end))",
+    "f1c7a8180eddfa30eae03ce039367b8c55123c3b3162cef930f330ac8e36ac59": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.eq end))",
+    "40a891b413d9b7c481596b7aea87ab046121597374aba2e1e67107e7fd5e7161": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.ne end))",
+    "6b5c4bf78c7c00de61bddcdb964d71e324b90e25ae958dedafb1b005e2bed14a": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.lt_s end))",
+    "6a58a75142e7d843ab0fb7599fc152eac5f5ab7ad990aa67f3779ef648b90d29": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.lt_u end))",
+    "f49488b2b53018a86c89ed1a9b8dcdc49811c2a1008623abdf8c4495832d50ac": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.gt_s end))",
+    "987a374a72f5889de33c41b2e8ee22a2a2bac350e13046b38218049f83f4ea1f": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.gt_u end))",
+    "9fc1b1e2f7223fd7d3de22677acc0141515f82073370dc4a81d81bf336605418": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.le_s end))",
+    "6c9a8cae829e3528aeb30bc875694cc918e6524f82ccfe3bcb22eabefc47598c": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.le_u end))",
+    "9c13ba36a9955098a6e966951786937d8f1e63e920cccc836c483837f061969a": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.ge_s end))",
+    "aa67d7438dffa5505f9c7d604a6e46a3c8ea81d147acd085bfbd2ab44383a12e": "(module (func (export \"run\") (param i32 i32) (result i32) loop (result i32) local.get 0 local.get 1 i32.ge_u end))",
+    "e49a8c866832482a4d1b8e2ad800e854c7930398c78c07e721a8569f8677b9cf": "(module (func (export \"run\") (param $n i32) (result i32) (local $i i32) loop $loop block (result i32) local.get $i i32.const 1 i32.add end local.set $i local.get $i local.get $n i32.lt_u br_if $loop end local.get $i))\n",
+    "f40377e580b70e4a81ff3c3540f8219fe8e817b2dbe5545620e7fb1e154e9d36": "(module (func (export \"run\") (param $n i32) (result i32) (local $i i32) (local $sum i32) block $exit loop $loop local.get $i local.get $n i32.ge_u br_if $exit local.get $sum local.get $i i32.add local.set $sum local.get $i i32.const 1 i32.add local.set $i br $loop end end local.get $sum))\n",
+    "273a77ac848270b842c97bd77fc735146e2870b575145b95e9cb4417f9afc524": "(module  (func (export \"run\") (param i32) (result i32) (local $i i32) (local $x i32) i32.const 1 local.set $x block $end loop $loop local.get $i local.get 0 i32.ge_u br_if $end local.get $x local.get $i i32.add i32.const 1664525 i32.mul i32.const 1013904223 i32.add local.set $x local.get $i i32.const 1 i32.add local.set $i br $loop end end local.get $x))\n",
+    "c94741c7a615df4cd56a30587d9b62871cf7ff382e70b6200f3b020647697cff": "(module  (func (export \"run\") (param i32) (result i32) (local $i i32) (local $j i32) (local $sum i32) block $outer loop $iloop local.get $i local.get 0 i32.ge_u br_if $outer i32.const 0 local.set $j block $inner loop $jloop local.get $j local.get 0 i32.ge_u br_if $inner local.get $sum local.get $i local.get $j i32.mul local.get $i i32.add local.get $j i32.add i32.const 255 i32.and i32.add local.set $sum local.get $j i32.const 1 i32.add local.set $j br $jloop end end local.get $i i32.const 1 i32.add local.set $i br $iloop end end local.get $sum))\n",
+    "a429fa2ffb09f0a25d61bf6fe3878f43d93130be8e2dfdf7ac81e712fee6ebb9": "(module (func (export \"run\") (param i32) (result i32) loop (result i32) i32.const 10 local.get 0 i32.div_s end))",
+    "1f64449d8763df179331cb9ab844938f69f097660b11a099028987a4dbf0084d": "(module (func (export \"run\") (param i32) (result i32) local.get 0 i32.const 9 local.set 0 local.get 0 i32.add))",
+    "4613e90ad13a94fd7788ddba11e4d72bc60f4eeaddd76ce7d532e0ddd5ba6245": "(module (func (export \"run\") (result i32) unreachable))",
+    "4795b85ef4495248ff1e6ee244ad3e6519c6cf177aaa1e121eaeb239c3eb2510": "(module (func (export \"run\")))"
+  },
+  "cases": [
+    {
+      "id": "kernel-add-0",
+      "program": "a9b341a11fad605935431d09561f8eeb9c3a4f2fe38e5682bad99818790625f1",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(16)]"
+      }
+    },
+    {
+      "id": "kernel-add-1",
+      "program": "a9b341a11fad605935431d09561f8eeb9c3a4f2fe38e5682bad99818790625f1",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(2147483647)]"
+      }
+    },
+    {
+      "id": "kernel-add-2",
+      "program": "a9b341a11fad605935431d09561f8eeb9c3a4f2fe38e5682bad99818790625f1",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(7)]"
+      }
+    },
+    {
+      "id": "kernel-add-3",
+      "program": "a9b341a11fad605935431d09561f8eeb9c3a4f2fe38e5682bad99818790625f1",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(32)]"
+      }
+    },
+    {
+      "id": "kernel-sub-0",
+      "program": "e8930dbe1ce2ec95ed23590f20e7a891bad5a0258506a358aac4b3bebe50fbdf",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(10)]"
+      }
+    },
+    {
+      "id": "kernel-sub-1",
+      "program": "e8930dbe1ce2ec95ed23590f20e7a891bad5a0258506a358aac4b3bebe50fbdf",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-2147483647)]"
+      }
+    },
+    {
+      "id": "kernel-sub-2",
+      "program": "e8930dbe1ce2ec95ed23590f20e7a891bad5a0258506a358aac4b3bebe50fbdf",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(7)]"
+      }
+    },
+    {
+      "id": "kernel-sub-3",
+      "program": "e8930dbe1ce2ec95ed23590f20e7a891bad5a0258506a358aac4b3bebe50fbdf",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-34)]"
+      }
+    },
+    {
+      "id": "kernel-mul-0",
+      "program": "49038634b4da99563fd8fc01dc4230906aeefc3e87586a5b693defceae9052dc",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(39)]"
+      }
+    },
+    {
+      "id": "kernel-mul-1",
+      "program": "49038634b4da99563fd8fc01dc4230906aeefc3e87586a5b693defceae9052dc",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-2147483648)]"
+      }
+    },
+    {
+      "id": "kernel-mul-2",
+      "program": "49038634b4da99563fd8fc01dc4230906aeefc3e87586a5b693defceae9052dc",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-mul-3",
+      "program": "49038634b4da99563fd8fc01dc4230906aeefc3e87586a5b693defceae9052dc",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-33)]"
+      }
+    },
+    {
+      "id": "kernel-div_s-0",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(4)]"
+      }
+    },
+    {
+      "id": "kernel-div_s-1",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 96,
+      "actual": {
+        "message": "integer overflow in function 0 at byte 41",
+        "status": "error"
+      }
+    },
+    {
+      "id": "kernel-div_s-2",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 96,
+      "actual": {
+        "message": "integer division by zero in function 0 at byte 41",
+        "status": "error"
+      }
+    },
+    {
+      "id": "kernel-div_s-3",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-div_u-0",
+      "program": "b870bfcfcfb7e8539845d65a9e8b59f696149661644be68cc08368b91dee94a7",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(4)]"
+      }
+    },
+    {
+      "id": "kernel-div_u-1",
+      "program": "b870bfcfcfb7e8539845d65a9e8b59f696149661644be68cc08368b91dee94a7",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-div_u-2",
+      "program": "b870bfcfcfb7e8539845d65a9e8b59f696149661644be68cc08368b91dee94a7",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 96,
+      "actual": {
+        "message": "integer division by zero in function 0 at byte 41",
+        "status": "error"
+      }
+    },
+    {
+      "id": "kernel-div_u-3",
+      "program": "b870bfcfcfb7e8539845d65a9e8b59f696149661644be68cc08368b91dee94a7",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(130150524)]"
+      }
+    },
+    {
+      "id": "kernel-rem_s-0",
+      "program": "49b473e45fb33c762f3ba8d7af9345c408f8c91d6be188ce7798f3aabfcc10ad",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-rem_s-1",
+      "program": "49b473e45fb33c762f3ba8d7af9345c408f8c91d6be188ce7798f3aabfcc10ad",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-rem_s-2",
+      "program": "49b473e45fb33c762f3ba8d7af9345c408f8c91d6be188ce7798f3aabfcc10ad",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 96,
+      "actual": {
+        "message": "integer division by zero in function 0 at byte 41",
+        "status": "error"
+      }
+    },
+    {
+      "id": "kernel-rem_s-3",
+      "program": "49b473e45fb33c762f3ba8d7af9345c408f8c91d6be188ce7798f3aabfcc10ad",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-1)]"
+      }
+    },
+    {
+      "id": "kernel-rem_u-0",
+      "program": "5d35b42db9490bbbfd2fee269d6f841ab0e1976a39e6d92c20630ee3c52de16d",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-rem_u-1",
+      "program": "5d35b42db9490bbbfd2fee269d6f841ab0e1976a39e6d92c20630ee3c52de16d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-2147483648)]"
+      }
+    },
+    {
+      "id": "kernel-rem_u-2",
+      "program": "5d35b42db9490bbbfd2fee269d6f841ab0e1976a39e6d92c20630ee3c52de16d",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 96,
+      "actual": {
+        "message": "integer division by zero in function 0 at byte 41",
+        "status": "error"
+      }
+    },
+    {
+      "id": "kernel-rem_u-3",
+      "program": "5d35b42db9490bbbfd2fee269d6f841ab0e1976a39e6d92c20630ee3c52de16d",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(3)]"
+      }
+    },
+    {
+      "id": "kernel-and-0",
+      "program": "db15591c7c2d656ce616088f9d6c546698c6b1323f1e053ea73d17cb85249b63",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-and-1",
+      "program": "db15591c7c2d656ce616088f9d6c546698c6b1323f1e053ea73d17cb85249b63",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-2147483648)]"
+      }
+    },
+    {
+      "id": "kernel-and-2",
+      "program": "db15591c7c2d656ce616088f9d6c546698c6b1323f1e053ea73d17cb85249b63",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-and-3",
+      "program": "db15591c7c2d656ce616088f9d6c546698c6b1323f1e053ea73d17cb85249b63",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(33)]"
+      }
+    },
+    {
+      "id": "kernel-or-0",
+      "program": "4aacaac7e3bf4688ec3d6837c88a775dc29dd1c60da5843aaf2552a3aa52bf4e",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(15)]"
+      }
+    },
+    {
+      "id": "kernel-or-1",
+      "program": "4aacaac7e3bf4688ec3d6837c88a775dc29dd1c60da5843aaf2552a3aa52bf4e",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-1)]"
+      }
+    },
+    {
+      "id": "kernel-or-2",
+      "program": "4aacaac7e3bf4688ec3d6837c88a775dc29dd1c60da5843aaf2552a3aa52bf4e",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(7)]"
+      }
+    },
+    {
+      "id": "kernel-or-3",
+      "program": "4aacaac7e3bf4688ec3d6837c88a775dc29dd1c60da5843aaf2552a3aa52bf4e",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-1)]"
+      }
+    },
+    {
+      "id": "kernel-xor-0",
+      "program": "50558257c0469ef478d00fb99e9aca8045aedafe9d9ef49d22cd37aa2d8bbb67",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(14)]"
+      }
+    },
+    {
+      "id": "kernel-xor-1",
+      "program": "50558257c0469ef478d00fb99e9aca8045aedafe9d9ef49d22cd37aa2d8bbb67",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(2147483647)]"
+      }
+    },
+    {
+      "id": "kernel-xor-2",
+      "program": "50558257c0469ef478d00fb99e9aca8045aedafe9d9ef49d22cd37aa2d8bbb67",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(7)]"
+      }
+    },
+    {
+      "id": "kernel-xor-3",
+      "program": "50558257c0469ef478d00fb99e9aca8045aedafe9d9ef49d22cd37aa2d8bbb67",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-34)]"
+      }
+    },
+    {
+      "id": "kernel-shl-0",
+      "program": "680017e556c3d7c5efc13e5e59c258345c859abb10acea5aac675b4c1af68fc2",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(104)]"
+      }
+    },
+    {
+      "id": "kernel-shl-1",
+      "program": "680017e556c3d7c5efc13e5e59c258345c859abb10acea5aac675b4c1af68fc2",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-shl-2",
+      "program": "680017e556c3d7c5efc13e5e59c258345c859abb10acea5aac675b4c1af68fc2",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(7)]"
+      }
+    },
+    {
+      "id": "kernel-shl-3",
+      "program": "680017e556c3d7c5efc13e5e59c258345c859abb10acea5aac675b4c1af68fc2",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-2)]"
+      }
+    },
+    {
+      "id": "kernel-shr_s-0",
+      "program": "0d8610456eb1e5bbaab8ecf8530f86303b8120e7c2fe6d04333ba23e3ff83e9a",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-shr_s-1",
+      "program": "0d8610456eb1e5bbaab8ecf8530f86303b8120e7c2fe6d04333ba23e3ff83e9a",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-1)]"
+      }
+    },
+    {
+      "id": "kernel-shr_s-2",
+      "program": "0d8610456eb1e5bbaab8ecf8530f86303b8120e7c2fe6d04333ba23e3ff83e9a",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(7)]"
+      }
+    },
+    {
+      "id": "kernel-shr_s-3",
+      "program": "0d8610456eb1e5bbaab8ecf8530f86303b8120e7c2fe6d04333ba23e3ff83e9a",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-1)]"
+      }
+    },
+    {
+      "id": "kernel-shr_u-0",
+      "program": "59c39072960ed687ce8d443e9944895ddb36669368e18577eda091e26f5336ea",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-shr_u-1",
+      "program": "59c39072960ed687ce8d443e9944895ddb36669368e18577eda091e26f5336ea",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-shr_u-2",
+      "program": "59c39072960ed687ce8d443e9944895ddb36669368e18577eda091e26f5336ea",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(7)]"
+      }
+    },
+    {
+      "id": "kernel-shr_u-3",
+      "program": "59c39072960ed687ce8d443e9944895ddb36669368e18577eda091e26f5336ea",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(2147483647)]"
+      }
+    },
+    {
+      "id": "kernel-rotl-0",
+      "program": "782e229e0557e22cda72ff9aeda45d00245091300716b0feea871829789cc911",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(104)]"
+      }
+    },
+    {
+      "id": "kernel-rotl-1",
+      "program": "782e229e0557e22cda72ff9aeda45d00245091300716b0feea871829789cc911",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1073741824)]"
+      }
+    },
+    {
+      "id": "kernel-rotl-2",
+      "program": "782e229e0557e22cda72ff9aeda45d00245091300716b0feea871829789cc911",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(7)]"
+      }
+    },
+    {
+      "id": "kernel-rotl-3",
+      "program": "782e229e0557e22cda72ff9aeda45d00245091300716b0feea871829789cc911",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-1)]"
+      }
+    },
+    {
+      "id": "kernel-rotr-0",
+      "program": "4ffbd0207c8c74930ebd6453ee149fd1b462b061b71bc71305ba154f9ea34b42",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-1610612735)]"
+      }
+    },
+    {
+      "id": "kernel-rotr-1",
+      "program": "4ffbd0207c8c74930ebd6453ee149fd1b462b061b71bc71305ba154f9ea34b42",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-rotr-2",
+      "program": "4ffbd0207c8c74930ebd6453ee149fd1b462b061b71bc71305ba154f9ea34b42",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(7)]"
+      }
+    },
+    {
+      "id": "kernel-rotr-3",
+      "program": "4ffbd0207c8c74930ebd6453ee149fd1b462b061b71bc71305ba154f9ea34b42",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(-1)]"
+      }
+    },
+    {
+      "id": "kernel-eq-0",
+      "program": "f1c7a8180eddfa30eae03ce039367b8c55123c3b3162cef930f330ac8e36ac59",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-eq-1",
+      "program": "f1c7a8180eddfa30eae03ce039367b8c55123c3b3162cef930f330ac8e36ac59",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-eq-2",
+      "program": "f1c7a8180eddfa30eae03ce039367b8c55123c3b3162cef930f330ac8e36ac59",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-eq-3",
+      "program": "f1c7a8180eddfa30eae03ce039367b8c55123c3b3162cef930f330ac8e36ac59",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-ne-0",
+      "program": "40a891b413d9b7c481596b7aea87ab046121597374aba2e1e67107e7fd5e7161",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-ne-1",
+      "program": "40a891b413d9b7c481596b7aea87ab046121597374aba2e1e67107e7fd5e7161",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-ne-2",
+      "program": "40a891b413d9b7c481596b7aea87ab046121597374aba2e1e67107e7fd5e7161",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-ne-3",
+      "program": "40a891b413d9b7c481596b7aea87ab046121597374aba2e1e67107e7fd5e7161",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-lt_s-0",
+      "program": "6b5c4bf78c7c00de61bddcdb964d71e324b90e25ae958dedafb1b005e2bed14a",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-lt_s-1",
+      "program": "6b5c4bf78c7c00de61bddcdb964d71e324b90e25ae958dedafb1b005e2bed14a",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-lt_s-2",
+      "program": "6b5c4bf78c7c00de61bddcdb964d71e324b90e25ae958dedafb1b005e2bed14a",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-lt_s-3",
+      "program": "6b5c4bf78c7c00de61bddcdb964d71e324b90e25ae958dedafb1b005e2bed14a",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-lt_u-0",
+      "program": "6a58a75142e7d843ab0fb7599fc152eac5f5ab7ad990aa67f3779ef648b90d29",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-lt_u-1",
+      "program": "6a58a75142e7d843ab0fb7599fc152eac5f5ab7ad990aa67f3779ef648b90d29",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-lt_u-2",
+      "program": "6a58a75142e7d843ab0fb7599fc152eac5f5ab7ad990aa67f3779ef648b90d29",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-lt_u-3",
+      "program": "6a58a75142e7d843ab0fb7599fc152eac5f5ab7ad990aa67f3779ef648b90d29",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-gt_s-0",
+      "program": "f49488b2b53018a86c89ed1a9b8dcdc49811c2a1008623abdf8c4495832d50ac",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-gt_s-1",
+      "program": "f49488b2b53018a86c89ed1a9b8dcdc49811c2a1008623abdf8c4495832d50ac",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-gt_s-2",
+      "program": "f49488b2b53018a86c89ed1a9b8dcdc49811c2a1008623abdf8c4495832d50ac",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-gt_s-3",
+      "program": "f49488b2b53018a86c89ed1a9b8dcdc49811c2a1008623abdf8c4495832d50ac",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-gt_u-0",
+      "program": "987a374a72f5889de33c41b2e8ee22a2a2bac350e13046b38218049f83f4ea1f",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-gt_u-1",
+      "program": "987a374a72f5889de33c41b2e8ee22a2a2bac350e13046b38218049f83f4ea1f",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-gt_u-2",
+      "program": "987a374a72f5889de33c41b2e8ee22a2a2bac350e13046b38218049f83f4ea1f",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-gt_u-3",
+      "program": "987a374a72f5889de33c41b2e8ee22a2a2bac350e13046b38218049f83f4ea1f",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-le_s-0",
+      "program": "9fc1b1e2f7223fd7d3de22677acc0141515f82073370dc4a81d81bf336605418",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-le_s-1",
+      "program": "9fc1b1e2f7223fd7d3de22677acc0141515f82073370dc4a81d81bf336605418",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-le_s-2",
+      "program": "9fc1b1e2f7223fd7d3de22677acc0141515f82073370dc4a81d81bf336605418",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-le_s-3",
+      "program": "9fc1b1e2f7223fd7d3de22677acc0141515f82073370dc4a81d81bf336605418",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-le_u-0",
+      "program": "6c9a8cae829e3528aeb30bc875694cc918e6524f82ccfe3bcb22eabefc47598c",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-le_u-1",
+      "program": "6c9a8cae829e3528aeb30bc875694cc918e6524f82ccfe3bcb22eabefc47598c",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-le_u-2",
+      "program": "6c9a8cae829e3528aeb30bc875694cc918e6524f82ccfe3bcb22eabefc47598c",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-le_u-3",
+      "program": "6c9a8cae829e3528aeb30bc875694cc918e6524f82ccfe3bcb22eabefc47598c",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-ge_s-0",
+      "program": "9c13ba36a9955098a6e966951786937d8f1e63e920cccc836c483837f061969a",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-ge_s-1",
+      "program": "9c13ba36a9955098a6e966951786937d8f1e63e920cccc836c483837f061969a",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-ge_s-2",
+      "program": "9c13ba36a9955098a6e966951786937d8f1e63e920cccc836c483837f061969a",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-ge_s-3",
+      "program": "9c13ba36a9955098a6e966951786937d8f1e63e920cccc836c483837f061969a",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-ge_u-0",
+      "program": "aa67d7438dffa5505f9c7d604a6e46a3c8ea81d147acd085bfbd2ab44383a12e",
+      "args": [
+        13,
+        3
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-ge_u-1",
+      "program": "aa67d7438dffa5505f9c7d604a6e46a3c8ea81d147acd085bfbd2ab44383a12e",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "kernel-ge_u-2",
+      "program": "aa67d7438dffa5505f9c7d604a6e46a3c8ea81d147acd085bfbd2ab44383a12e",
+      "args": [
+        7,
+        0
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "kernel-ge_u-3",
+      "program": "aa67d7438dffa5505f9c7d604a6e46a3c8ea81d147acd085bfbd2ab44383a12e",
+      "args": [
+        -1,
+        33
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "control-loop-0",
+      "program": "e49a8c866832482a4d1b8e2ad800e854c7930398c78c07e721a8569f8677b9cf",
+      "args": [
+        128
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 98716,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(128)]"
+      }
+    },
+    {
+      "id": "leaf-loop-0",
+      "program": "f40377e580b70e4a81ff3c3540f8219fe8e817b2dbe5545620e7fb1e154e9d36",
+      "args": [
+        128
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 98328,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(8128)]"
+      }
+    },
+    {
+      "id": "mix-128-0",
+      "program": "273a77ac848270b842c97bd77fc735146e2870b575145b95e9cb4417f9afc524",
+      "args": [
+        0
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 99990,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1)]"
+      }
+    },
+    {
+      "id": "mix-128-1",
+      "program": "273a77ac848270b842c97bd77fc735146e2870b575145b95e9cb4417f9afc524",
+      "args": [
+        1
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 99973,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1015568748)]"
+      }
+    },
+    {
+      "id": "mix-128-2",
+      "program": "273a77ac848270b842c97bd77fc735146e2870b575145b95e9cb4417f9afc524",
+      "args": [
+        7
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 99871,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(692059559)]"
+      }
+    },
+    {
+      "id": "mix-128-3",
+      "program": "273a77ac848270b842c97bd77fc735146e2870b575145b95e9cb4417f9afc524",
+      "args": [
+        128
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 97814,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1262592321)]"
+      }
+    },
+    {
+      "id": "nested-8-0",
+      "program": "c94741c7a615df4cd56a30587d9b62871cf7ff382e70b6200f3b020647697cff",
+      "args": [
+        0
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 99992,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "nested-8-1",
+      "program": "c94741c7a615df4cd56a30587d9b62871cf7ff382e70b6200f3b020647697cff",
+      "args": [
+        1
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 99954,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "nested-8-2",
+      "program": "c94741c7a615df4cd56a30587d9b62871cf7ff382e70b6200f3b020647697cff",
+      "args": [
+        7
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 98844,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(735)]"
+      }
+    },
+    {
+      "id": "nested-8-3",
+      "program": "c94741c7a615df4cd56a30587d9b62871cf7ff382e70b6200f3b020647697cff",
+      "args": [
+        8
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 98512,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1232)]"
+      }
+    },
+    {
+      "id": "nested-8-4",
+      "program": "c94741c7a615df4cd56a30587d9b62871cf7ff382e70b6200f3b020647697cff",
+      "args": [
+        32
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 77944,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(111616)]"
+      }
+    },
+    {
+      "id": "nested-32-0",
+      "program": "c94741c7a615df4cd56a30587d9b62871cf7ff382e70b6200f3b020647697cff",
+      "args": [
+        0
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 99992,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "nested-32-1",
+      "program": "c94741c7a615df4cd56a30587d9b62871cf7ff382e70b6200f3b020647697cff",
+      "args": [
+        1
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 99954,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(0)]"
+      }
+    },
+    {
+      "id": "nested-32-2",
+      "program": "c94741c7a615df4cd56a30587d9b62871cf7ff382e70b6200f3b020647697cff",
+      "args": [
+        7
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 98844,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(735)]"
+      }
+    },
+    {
+      "id": "nested-32-3",
+      "program": "c94741c7a615df4cd56a30587d9b62871cf7ff382e70b6200f3b020647697cff",
+      "args": [
+        8
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 98512,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(1232)]"
+      }
+    },
+    {
+      "id": "nested-32-4",
+      "program": "c94741c7a615df4cd56a30587d9b62871cf7ff382e70b6200f3b020647697cff",
+      "args": [
+        32
+      ],
+      "fuel": 100000,
+      "stack": 10000,
+      "remaining_fuel": 77944,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(111616)]"
+      }
+    },
+    {
+      "id": "pair-ok",
+      "program": "a429fa2ffb09f0a25d61bf6fe3878f43d93130be8e2dfdf7ac81e712fee6ebb9",
+      "args": [
+        2
+      ],
+      "fuel": 10,
+      "stack": 10,
+      "remaining_fuel": 4,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(5)]"
+      }
+    },
+    {
+      "id": "pair-fuel",
+      "program": "a429fa2ffb09f0a25d61bf6fe3878f43d93130be8e2dfdf7ac81e712fee6ebb9",
+      "args": [
+        0
+      ],
+      "fuel": 3,
+      "stack": 10,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "resource limit exceeded: fuel",
+        "status": "error"
+      }
+    },
+    {
+      "id": "pair-limit",
+      "program": "a429fa2ffb09f0a25d61bf6fe3878f43d93130be8e2dfdf7ac81e712fee6ebb9",
+      "args": [
+        0
+      ],
+      "fuel": 10,
+      "stack": 1,
+      "remaining_fuel": 7,
+      "actual": {
+        "message": "resource limit exceeded: operand values",
+        "status": "error"
+      }
+    },
+    {
+      "id": "pair-trap",
+      "program": "a429fa2ffb09f0a25d61bf6fe3878f43d93130be8e2dfdf7ac81e712fee6ebb9",
+      "args": [
+        0
+      ],
+      "fuel": 10,
+      "stack": 10,
+      "remaining_fuel": 6,
+      "actual": {
+        "message": "integer division by zero in function 0 at byte 40",
+        "status": "error"
+      }
+    },
+    {
+      "id": "locals-ok",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        10,
+        2
+      ],
+      "fuel": 10,
+      "stack": 10,
+      "remaining_fuel": 4,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(5)]"
+      }
+    },
+    {
+      "id": "locals-fuel2",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        10,
+        0
+      ],
+      "fuel": 2,
+      "stack": 10,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "resource limit exceeded: fuel",
+        "status": "error"
+      }
+    },
+    {
+      "id": "locals-fuel3",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        10,
+        0
+      ],
+      "fuel": 3,
+      "stack": 10,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "resource limit exceeded: fuel",
+        "status": "error"
+      }
+    },
+    {
+      "id": "locals-limit",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        10,
+        0
+      ],
+      "fuel": 10,
+      "stack": 1,
+      "remaining_fuel": 7,
+      "actual": {
+        "message": "resource limit exceeded: operand values",
+        "status": "error"
+      }
+    },
+    {
+      "id": "locals-zero",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        10,
+        0
+      ],
+      "fuel": 10,
+      "stack": 10,
+      "remaining_fuel": 6,
+      "actual": {
+        "message": "integer division by zero in function 0 at byte 41",
+        "status": "error"
+      }
+    },
+    {
+      "id": "locals-overflow",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 10,
+      "stack": 10,
+      "remaining_fuel": 6,
+      "actual": {
+        "message": "integer overflow in function 0 at byte 41",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-0-0",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 0,
+      "stack": 0,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "resource limit exceeded: fuel",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-0-1",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 0,
+      "stack": 1,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "resource limit exceeded: fuel",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-0-2",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 0,
+      "stack": 2,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "resource limit exceeded: fuel",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-1-0",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 1,
+      "stack": 0,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "resource limit exceeded: control labels",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-1-1",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 1,
+      "stack": 1,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "resource limit exceeded: fuel",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-1-2",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 1,
+      "stack": 2,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "resource limit exceeded: fuel",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-2-0",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 2,
+      "stack": 0,
+      "remaining_fuel": 1,
+      "actual": {
+        "message": "resource limit exceeded: control labels",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-2-1",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 2,
+      "stack": 1,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "resource limit exceeded: fuel",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-2-2",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 2,
+      "stack": 2,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "resource limit exceeded: fuel",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-3-0",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 3,
+      "stack": 0,
+      "remaining_fuel": 2,
+      "actual": {
+        "message": "resource limit exceeded: control labels",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-3-1",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 3,
+      "stack": 1,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "resource limit exceeded: operand values",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-3-2",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 3,
+      "stack": 2,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "resource limit exceeded: fuel",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-4-0",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 4,
+      "stack": 0,
+      "remaining_fuel": 3,
+      "actual": {
+        "message": "resource limit exceeded: control labels",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-4-1",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 4,
+      "stack": 1,
+      "remaining_fuel": 1,
+      "actual": {
+        "message": "resource limit exceeded: operand values",
+        "status": "error"
+      }
+    },
+    {
+      "id": "boundary-div-4-2",
+      "program": "801fd9a5e7c25af6cb0dca38e1f22b1208ab62f3cd5437a271e7430bbbaac82d",
+      "args": [
+        -2147483648,
+        -1
+      ],
+      "fuel": 4,
+      "stack": 2,
+      "remaining_fuel": 0,
+      "actual": {
+        "message": "integer overflow in function 0 at byte 41",
+        "status": "error"
+      }
+    },
+    {
+      "id": "local_alias",
+      "program": "1f64449d8763df179331cb9ab844938f69f097660b11a099028987a4dbf0084d",
+      "args": [
+        4
+      ],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 94,
+      "actual": {
+        "status": "returned",
+        "values": "[I32(13)]"
+      }
+    },
+    {
+      "id": "unreachable",
+      "program": "4613e90ad13a94fd7788ddba11e4d72bc60f4eeaddd76ce7d532e0ddd5ba6245",
+      "args": [],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 99,
+      "actual": {
+        "message": "unreachable instruction executed in function 0 at byte 33",
+        "status": "error"
+      }
+    },
+    {
+      "id": "empty",
+      "program": "4795b85ef4495248ff1e6ee244ad3e6519c6cf177aaa1e121eaeb239c3eb2510",
+      "args": [],
+      "fuel": 100,
+      "stack": 100,
+      "remaining_fuel": 99,
+      "actual": {
+        "status": "returned",
+        "values": "[]"
+      }
+    }
+  ]
+}

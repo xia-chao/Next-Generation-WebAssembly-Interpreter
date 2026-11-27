@@ -1,0 +1,86 @@
+[
+  {
+    "name": "tag-catch-payload",
+    "wat": "(module (tag $error (param i32)) (func (export \"run\") (result i32)\n block $caught (result i32)\n  try_table (catch $error $caught)\n   i32.const 42 throw $error\n  end\n  i32.const 0\n end))",
+    "reference_mode": "if_exception_feature_supported",
+    "expected": "[I32(42)]"
+  },
+  {
+    "name": "catch-ref-payload",
+    "wat": "(module (tag $error (param i32)) (func (export \"run\") (result i32)\n block $caught (result i32 exnref)\n  try_table (catch_ref $error $caught)\n   i32.const 42 throw $error\n  end\n  i32.const 0 ref.null exn\n end\n drop))",
+    "reference_mode": "if_exception_feature_supported",
+    "expected": "[I32(42)]"
+  },
+  {
+    "name": "catch-all-discards-payload",
+    "wat": "(module (tag $error (param i32)) (func (export \"run\") (result i32)\n block $caught\n  try_table (catch_all $caught)\n   i32.const 123 throw $error\n  end\n  unreachable\n end\n i32.const 42))",
+    "reference_mode": "if_exception_feature_supported",
+    "expected": "[I32(42)]"
+  },
+  {
+    "name": "catch-all-ref-returns-reference",
+    "wat": "(module (tag $error (param i32)) (func (export \"run\") (result i32)\n block $caught (result exnref)\n  try_table (catch_all_ref $caught)\n   i32.const 123 throw $error\n  end\n  ref.null exn\n end\n ref.is_null i32.eqz))",
+    "reference_mode": "if_exception_feature_supported",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "tag-identity-not-just-signature",
+    "wat": "(module (tag $wrong (param i32)) (tag $right (param i32)) (func (export \"run\") (result i32)\n block $caught (result i32)\n  block $wrongcatch (result i32)\n   try_table (catch $wrong $wrongcatch) (catch $right $caught)\n    i32.const 42 throw $right\n   end\n   i32.const 0\n  end\n  drop i32.const 100\n end))",
+    "reference_mode": "if_exception_feature_supported",
+    "expected": "[I32(42)]"
+  },
+  {
+    "name": "nested-nonmatching-handler-propagates",
+    "wat": "(module (tag $wrong (param i32)) (tag $right (param i32)) (func (export \"run\") (result i32)\n block $outer (result i32)\n  try_table (catch $right $outer)\n   block $inner (result i32)\n    try_table (catch $wrong $inner)\n     i32.const 42 throw $right\n    end\n    i32.const 0\n   end\n   drop\n  end\n  i32.const 100\n end))",
+    "reference_mode": "if_exception_feature_supported",
+    "expected": "[I32(42)]"
+  },
+  {
+    "name": "multiple-payload-values",
+    "wat": "(module (tag $error (param i32 i64)) (func (export \"run\") (result i32)\n block $caught (result i32 i64)\n  try_table (catch $error $caught)\n   i32.const 42 i64.const 99 throw $error\n  end\n  i32.const 0 i64.const 0\n end\n drop))",
+    "reference_mode": "if_exception_feature_supported",
+    "expected": "[I32(42)]"
+  },
+  {
+    "name": "catch-order-first-match",
+    "wat": "(module (tag $error (param i32)) (func (export \"run\") (result i32)\n block $second (result i32)\n  block $first (result i32)\n   try_table (catch $error $first) (catch $error $second)\n    i32.const 40 throw $error\n   end\n   i32.const 0\n  end\n  i32.const 2 i32.add\n end))",
+    "reference_mode": "if_exception_feature_supported",
+    "expected": "[I32(42)]"
+  },
+  {
+    "name": "throw-reference-reuses-payload",
+    "wat": "(module (tag $error (param i32)) (func (export \"run\") (result i32)\n block $outer (result i32)\n  try_table (catch $error $outer)\n   block $reference (result exnref)\n    try_table (catch_all_ref $reference)\n     i32.const 42 throw $error\n    end\n    ref.null exn\n   end\n   throw_ref\n  end\n  i32.const 0\n end))",
+    "reference_mode": "if_exception_feature_supported",
+    "expected": "[I32(42)]"
+  },
+  {
+    "name": "callee-exception-caught-by-caller",
+    "wat": "(module (tag $error (param i32))\n (func $raise i32.const 42 throw $error)\n (func (export \"run\") (result i32)\n  block $caught (result i32)\n   try_table (catch $error $caught) call $raise end\n   i32.const 0\n  end))",
+    "reference_mode": "if_exception_feature_supported",
+    "expected": "[I32(42)]"
+  },
+  {
+    "name": "trap-not-caught-by-catch-all",
+    "wat": "(module (func (export \"run\") (result i32)\n block $caught\n  try_table (catch_all $caught) unreachable end\n end\n i32.const 42))",
+    "reference_mode": "if_exception_feature_supported",
+    "trap": "Unreachable"
+  },
+  {
+    "name": "null-throw-ref",
+    "wat": "(module (func (export \"run\") (result i32) ref.null exn throw_ref))",
+    "reference_mode": "if_exception_feature_supported",
+    "trap": "NullReference"
+  },
+  {
+    "name": "uncaught-tag-exception",
+    "wat": "(module (tag $error (param i32)) (func (export \"run\") (result i32) i32.const 42 throw $error))",
+    "reference_mode": "if_exception_feature_supported",
+    "trap": "Exception"
+  },
+  {
+    "name": "empty-payload-tag",
+    "wat": "(module (tag $error) (func (export \"run\") (result i32)\n block $caught\n  try_table (catch $error $caught) throw $error end\n  unreachable\n end\n i32.const 42))",
+    "reference_mode": "if_exception_feature_supported",
+    "expected": "[I32(42)]"
+  }
+]

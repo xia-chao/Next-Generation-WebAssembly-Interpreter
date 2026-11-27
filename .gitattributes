@@ -1,0 +1,2 @@
+# 固定官方语料按原字节提交；许可证与测试输入的空白属于来源快照。
+corpus/spec-core/** -text -whitespace

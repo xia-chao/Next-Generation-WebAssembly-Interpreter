@@ -1,0 +1,1628 @@
+[
+  {
+    "name": "v128-const",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-shuffle",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.shuffle 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-extract-lane-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.extract_lane_s 0 i32.const 0 i32.eq))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-extract-lane-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.extract_lane_u 0 i32.const 0 i32.eq))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-replace-lane",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i8x16.replace_lane 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-extract-lane-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.extract_lane_s 0 i32.const 0 i32.eq))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-extract-lane-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.extract_lane_u 0 i32.const 0 i32.eq))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-replace-lane",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i16x8.replace_lane 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-extract-lane",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.extract_lane 0 i32.const 0 i32.eq))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-replace-lane",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i32x4.replace_lane 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-extract-lane",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.extract_lane 0 i64.const 0 i64.eq))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-replace-lane",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64.const 0 i64x2.replace_lane 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-extract-lane",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.extract_lane 0 f32.const 0 f32.eq))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-replace-lane",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32.const 0 f32x4.replace_lane 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-extract-lane",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.extract_lane 0 f64.const 0 f64.eq))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-replace-lane",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64.const 0 f64x2.replace_lane 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-swizzle",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.swizzle v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-splat",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) i32.const 0 i8x16.splat v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-splat",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) i32.const 0 i16x8.splat v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-splat",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) i32.const 0 i32x4.splat v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-splat",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) i64.const 0 i64x2.splat v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-splat",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) f32.const 0 f32x4.splat v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-splat",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) f64.const 0 f64x2.splat v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-eq",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-ne",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.ne v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-lt-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.lt_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-lt-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.lt_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-gt-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.gt_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-gt-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.gt_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-le-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.le_s v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-le-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.le_u v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-ge-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.ge_s v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-ge-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.ge_u v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-eq",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.eq v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-ne",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.ne v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-lt-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.lt_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-lt-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.lt_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-gt-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.gt_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-gt-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.gt_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-le-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.le_s v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-le-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.le_u v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-ge-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.ge_s v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-ge-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.ge_u v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-eq",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.eq v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-ne",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.ne v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-lt-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.lt_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-lt-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.lt_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-gt-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.gt_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-gt-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.gt_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-le-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.le_s v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-le-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.le_u v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-ge-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.ge_s v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-ge-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.ge_u v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-eq",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.eq v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-ne",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.ne v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-lt-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.lt_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-gt-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.gt_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-le-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.le_s v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-ge-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.ge_s v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-eq",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.eq v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-ne",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.ne v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-lt",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.lt v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-gt",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.gt v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-le",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.le v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-ge",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.ge v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-eq",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.eq v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-ne",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.ne v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-lt",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.lt v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-gt",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.gt v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-le",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.le v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-ge",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.ge v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-not",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.not v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-and",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.and v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-andnot",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.andnot v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-or",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.or v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-xor",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.xor v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-bitselect",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.bitselect v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-any-true",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.any_true i32.eqz))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-abs",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.abs v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-neg",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.neg v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-popcnt",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.popcnt v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-all-true",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.all_true i32.eqz))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-bitmask",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.bitmask i32.eqz))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-narrow-i16x8-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.narrow_i16x8_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-narrow-i16x8-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.narrow_i16x8_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-shl",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i8x16.shl v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-shr-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i8x16.shr_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-shr-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i8x16.shr_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-add",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.add v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-add-sat-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.add_sat_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-add-sat-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.add_sat_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-sub",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.sub v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-sub-sat-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.sub_sat_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-sub-sat-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.sub_sat_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-min-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.min_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-min-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.min_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-max-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.max_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-max-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.max_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-avgr-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.avgr_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-extadd-pairwise-i8x16-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.extadd_pairwise_i8x16_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-extadd-pairwise-i8x16-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.extadd_pairwise_i8x16_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-abs",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.abs v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-neg",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.neg v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-q15mulr-sat-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.q15mulr_sat_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-all-true",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.all_true i32.eqz))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-bitmask",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.bitmask i32.eqz))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-narrow-i32x4-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.narrow_i32x4_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-narrow-i32x4-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.narrow_i32x4_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-extend-low-i8x16-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.extend_low_i8x16_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-extend-high-i8x16-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.extend_high_i8x16_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-extend-low-i8x16-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.extend_low_i8x16_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-extend-high-i8x16-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.extend_high_i8x16_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-shl",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i16x8.shl v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-shr-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i16x8.shr_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-shr-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i16x8.shr_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-add",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.add v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-add-sat-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.add_sat_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-add-sat-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.add_sat_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-sub",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.sub v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-sub-sat-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.sub_sat_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-sub-sat-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.sub_sat_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-mul",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.mul v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-min-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.min_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-min-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.min_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-max-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.max_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-max-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.max_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-avgr-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.avgr_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-extmul-low-i8x16-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.extmul_low_i8x16_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-extmul-high-i8x16-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.extmul_high_i8x16_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-extmul-low-i8x16-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.extmul_low_i8x16_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i16x8-extmul-high-i8x16-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.extmul_high_i8x16_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-extadd-pairwise-i16x8-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.extadd_pairwise_i16x8_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-extadd-pairwise-i16x8-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.extadd_pairwise_i16x8_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-abs",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.abs v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-neg",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.neg v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-all-true",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.all_true i32.eqz))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-bitmask",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.bitmask i32.eqz))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-extend-low-i16x8-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.extend_low_i16x8_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-extend-high-i16x8-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.extend_high_i16x8_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-extend-low-i16x8-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.extend_low_i16x8_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-extend-high-i16x8-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.extend_high_i16x8_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-shl",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i32x4.shl v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-shr-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i32x4.shr_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-shr-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i32x4.shr_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-add",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.add v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-sub",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.sub v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-mul",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.mul v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-min-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.min_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-min-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.min_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-max-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.max_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-max-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.max_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-dot-i16x8-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.dot_i16x8_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-extmul-low-i16x8-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.extmul_low_i16x8_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-extmul-high-i16x8-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.extmul_high_i16x8_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-extmul-low-i16x8-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.extmul_low_i16x8_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-extmul-high-i16x8-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.extmul_high_i16x8_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-abs",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.abs v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-neg",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.neg v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-all-true",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.all_true i32.eqz))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-bitmask",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.bitmask i32.eqz))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-extend-low-i32x4-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.extend_low_i32x4_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-extend-high-i32x4-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.extend_high_i32x4_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-extend-low-i32x4-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.extend_low_i32x4_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-extend-high-i32x4-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.extend_high_i32x4_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-shl",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i64x2.shl v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-shr-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i64x2.shr_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-shr-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32.const 0 i64x2.shr_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-add",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.add v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-sub",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.sub v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-mul",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.mul v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-extmul-low-i32x4-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.extmul_low_i32x4_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-extmul-high-i32x4-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.extmul_high_i32x4_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-extmul-low-i32x4-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.extmul_low_i32x4_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i64x2-extmul-high-i32x4-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.extmul_high_i32x4_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-ceil",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.ceil v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-floor",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.floor v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-trunc",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.trunc v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-nearest",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.nearest v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-abs",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.abs v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-neg",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.neg v128.const i8x16 0 0 0 128 0 0 0 128 0 0 0 128 0 0 0 128 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-sqrt",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.sqrt v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-add",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.add v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-sub",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.sub v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-mul",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.mul v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-div",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.div local.tee $result local.get $result f32x4.ne i32x4.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-min",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.min v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-max",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.max v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-pmin",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.pmin v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-pmax",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.pmax v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-ceil",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.ceil v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-floor",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.floor v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-trunc",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.trunc v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-nearest",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.nearest v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-abs",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.abs v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-neg",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.neg v128.const i8x16 0 0 0 0 0 0 0 128 0 0 0 0 0 0 0 128 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-sqrt",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.sqrt v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-add",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.add v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-sub",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.sub v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-mul",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.mul v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-div",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.div local.tee $result local.get $result f64x2.ne i64x2.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-min",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.min v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-max",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.max v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-pmin",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.pmin v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-pmax",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.pmax v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-trunc-sat-f32x4-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.trunc_sat_f32x4_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-trunc-sat-f32x4-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.trunc_sat_f32x4_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-convert-i32x4-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.convert_i32x4_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-convert-i32x4-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.convert_i32x4_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-trunc-sat-f64x2-s-zero",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.trunc_sat_f64x2_s_zero v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i32x4-trunc-sat-f64x2-u-zero",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.trunc_sat_f64x2_u_zero v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-convert-low-i32x4-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.convert_low_i32x4_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-convert-low-i32x4-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.convert_low_i32x4_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f32x4-demote-f64x2-zero",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.demote_f64x2_zero v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "f64x2-promote-low-f32x4",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.promote_low_f32x4 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "i8x16-relaxed-swizzle",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.relaxed_swizzle v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "i32x4-relaxed-trunc-f32x4-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.relaxed_trunc_f32x4_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "i32x4-relaxed-trunc-f32x4-u",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.relaxed_trunc_f32x4_u v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "i32x4-relaxed-trunc-f64x2-s-zero",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.relaxed_trunc_f64x2_s_zero v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "i32x4-relaxed-trunc-f64x2-u-zero",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.relaxed_trunc_f64x2_u_zero v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "f32x4-relaxed-madd",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.relaxed_madd v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "f32x4-relaxed-nmadd",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.relaxed_nmadd v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "f64x2-relaxed-madd",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.relaxed_madd v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "f64x2-relaxed-nmadd",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.relaxed_nmadd v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "i8x16-relaxed-laneselect",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.relaxed_laneselect v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "i16x8-relaxed-laneselect",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.relaxed_laneselect v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "i32x4-relaxed-laneselect",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.relaxed_laneselect v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "i64x2-relaxed-laneselect",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i64x2.relaxed_laneselect v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "f32x4-relaxed-min",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.relaxed_min v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "f32x4-relaxed-max",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f32x4.relaxed_max v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "f64x2-relaxed-min",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.relaxed_min v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "f64x2-relaxed-max",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 f64x2.relaxed_max v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "i16x8-relaxed-q15mulr-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.relaxed_q15mulr_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "i16x8-relaxed-dot-i8x16-i7x16-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i16x8.relaxed_dot_i8x16_i7x16_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "i32x4-relaxed-dot-i8x16-i7x16-add-s",
+    "wat": "(module (func (export \"run\") (result i32) (local $result v128) v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i32x4.relaxed_dot_i8x16_i7x16_add_s v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "allowed_set"
+  },
+  {
+    "name": "signed-narrow-to-unsigned",
+    "wat": "(module (func (export \"run\") (result i32) v128.const i16x8 -1 0 255 256 32767 -32768 2 3 v128.const i16x8 -1 0 255 256 32767 -32768 2 3 i8x16.narrow_i16x8_u v128.const i8x16 0 0 255 255 255 0 2 3 0 0 255 255 255 0 2 3 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "signed-i16-dot-overflow",
+    "wat": "(module (func (export \"run\") (result i32) v128.const i16x8 -32768 -32768 -32768 -32768 -32768 -32768 -32768 -32768 v128.const i16x8 -32768 -32768 -32768 -32768 -32768 -32768 -32768 -32768 i32x4.dot_i16x8_s v128.const i32x4 -2147483648 -2147483648 -2147483648 -2147483648 i32x4.eq i32x4.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "swizzle-out-of-range",
+    "wat": "(module (func (export \"run\") (result i32) v128.const i8x16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 v128.const i8x16 0 15 16 31 127 128 255 1 0 0 0 0 0 0 0 0 i8x16.swizzle v128.const i8x16 1 16 0 0 0 0 0 2 1 1 1 1 1 1 1 1 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "q15-min-times-min",
+    "wat": "(module (func (export \"run\") (result i32) v128.const i16x8 -32768 -32768 -32768 -32768 -32768 -32768 -32768 -32768 v128.const i16x8 -32768 -32768 -32768 -32768 -32768 -32768 -32768 -32768 i16x8.q15mulr_sat_s v128.const i16x8 32767 32767 32767 32767 32767 32767 32767 32767 i16x8.eq i16x8.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "shift-modulo-width",
+    "wat": "(module (func (export \"run\") (result i32) v128.const i8x16 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 i32.const 9 i8x16.shl v128.const i8x16 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "signed-zero-float-min",
+    "wat": "(module (func (export \"run\") (result i32) v128.const f32x4 0 0 -0 -0 v128.const f32x4 -0 0 0 -0 f32x4.min v128.const i32x4 -2147483648 0 -2147483648 -2147483648 i32x4.eq i32x4.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "relaxed-laneselect-deterministic",
+    "wat": "(module (func (export \"run\") (result i32) v128.const i32x4 0xaaaa5555 0xaaaa5555 0xaaaa5555 0xaaaa5555 v128.const i32x4 0x5555aaaa 0x5555aaaa 0x5555aaaa 0x5555aaaa v128.const i32x4 0xffff0000 0xffff0000 0xffff0000 0xffff0000 i32x4.relaxed_laneselect v128.const i32x4 0xaaaaaaaa 0xaaaaaaaa 0xaaaaaaaa 0xaaaaaaaa i32x4.eq i32x4.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "skip_different_legal_policy"
+  },
+  {
+    "name": "v128-load",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.load v128.const i8x16 128 255 0 1 2 3 4 5 6 7 8 9 10 11 12 13 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-load8x8_s",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.load8x8_s v128.const i8x16 128 255 255 255 0 0 1 0 2 0 3 0 4 0 5 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-load8x8_u",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.load8x8_u v128.const i8x16 128 0 255 0 0 0 1 0 2 0 3 0 4 0 5 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-load16x4_s",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.load16x4_s v128.const i8x16 128 255 255 255 0 1 0 0 2 3 0 0 4 5 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-load16x4_u",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.load16x4_u v128.const i8x16 128 255 0 0 0 1 0 0 2 3 0 0 4 5 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-load32x2_s",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.load32x2_s v128.const i8x16 128 255 0 1 0 0 0 0 2 3 4 5 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-load32x2_u",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.load32x2_u v128.const i8x16 128 255 0 1 0 0 0 0 2 3 4 5 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "load-8-splat",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.load8_splat v128.const i8x16 128 128 128 128 128 128 128 128 128 128 128 128 128 128 128 128 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "load-8-lane",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.const i8x16 170 170 170 170 170 170 170 170 170 170 170 170 170 170 170 170 v128.load8_lane 15 v128.const i8x16 170 170 170 170 170 170 170 170 170 170 170 170 170 170 170 128 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "store-8-lane",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 32 v128.const i8x16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 v128.store8_lane 15 i32.const 32 v128.load v128.const i8x16 16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "load-16-splat",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.load16_splat v128.const i8x16 128 255 128 255 128 255 128 255 128 255 128 255 128 255 128 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "load-16-lane",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.const i8x16 170 170 170 170 170 170 170 170 170 170 170 170 170 170 170 170 v128.load16_lane 7 v128.const i8x16 170 170 170 170 170 170 170 170 170 170 170 170 170 170 128 255 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "store-16-lane",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 32 v128.const i8x16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 v128.store16_lane 7 i32.const 32 v128.load v128.const i8x16 15 16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "load-32-splat",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.load32_splat v128.const i8x16 128 255 0 1 128 255 0 1 128 255 0 1 128 255 0 1 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "load-32-lane",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.const i8x16 170 170 170 170 170 170 170 170 170 170 170 170 170 170 170 170 v128.load32_lane 3 v128.const i8x16 170 170 170 170 170 170 170 170 170 170 170 170 128 255 0 1 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "store-32-lane",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 32 v128.const i8x16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 v128.store32_lane 3 i32.const 32 v128.load v128.const i8x16 13 14 15 16 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "load-64-splat",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.load64_splat v128.const i8x16 128 255 0 1 2 3 4 5 128 255 0 1 2 3 4 5 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "load-64-lane",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.const i8x16 170 170 170 170 170 170 170 170 170 170 170 170 170 170 170 170 v128.load64_lane 1 v128.const i8x16 170 170 170 170 170 170 170 170 128 255 0 1 2 3 4 5 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "store-64-lane",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 32 v128.const i8x16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 v128.store64_lane 1 i32.const 32 v128.load v128.const i8x16 9 10 11 12 13 14 15 16 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "load-32-zero",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.load32_zero v128.const i8x16 128 255 0 1 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "load-64-zero",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 0 v128.load64_zero v128.const i8x16 128 255 0 1 2 3 4 5 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-store",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 32 v128.const i8x16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 v128.store i32.const 32 v128.load v128.const i8x16 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-load-oob",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 65528 v128.load drop i32.const 0))",
+    "trap": "MemoryOutOfBounds",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-load8x8_s-oob",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 65532 v128.load8x8_s drop i32.const 0))",
+    "trap": "MemoryOutOfBounds",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-load64_lane-1-oob",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 65532 v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 v128.load64_lane 1 drop i32.const 0))",
+    "trap": "MemoryOutOfBounds",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-load8_splat-oob",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 65536 v128.load8_splat drop i32.const 0))",
+    "trap": "MemoryOutOfBounds",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-store-oob",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 65528 v128.const i8x16 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 255 v128.store i32.const 0))",
+    "trap": "MemoryOutOfBounds",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "v128-load8-splat-last-byte",
+    "wat": "(module (memory 1) (data (i32.const 0) \"\\80\\ff\\00\\01\\02\\03\\04\\05\\06\\07\\08\\09\\0a\\0b\\0c\\0d\") (func (export \"run\") (result i32) i32.const 65535 v128.load8_splat v128.const i8x16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 i8x16.eq i8x16.all_true))",
+    "expected": "[I32(1)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "unsigned-saturating-f32x4-upper-signed-half",
+    "wat": "(module (func (export \"run\") (result i32) v128.const f32x4 2147483648 0 0 0 i32x4.trunc_sat_f32x4_u i32x4.extract_lane 0))",
+    "expected": "[I32(-2147483648)]",
+    "reference_mode": "exact"
+  },
+  {
+    "name": "unsigned-saturating-f64x2-upper-signed-half",
+    "wat": "(module (func (export \"run\") (result i32) v128.const f64x2 2147483648 0 i32x4.trunc_sat_f64x2_u_zero i32x4.extract_lane 0))",
+    "expected": "[I32(-2147483648)]",
+    "reference_mode": "exact"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "array-new-data-source-oob",
+    "wat": "(module(type $a(array(mut i32))) (data \"\\01\\02\\03\\04\") (func(export \"run\")(result i32) i32.const 1 i32.const 1 array.new_data $a 0 array.len))",
+    "trap": "MemoryOutOfBounds"
+  },
+  {
+    "name": "array-new-element-source-oob",
+    "wat": "(module(type $a(array(mut funcref))) (func $f) (elem funcref (ref.func $f)) (func(export \"run\")(result i32) i32.const 1 i32.const 1 array.new_elem $a 0 array.len))",
+    "trap": "TableOutOfBounds"
+  }
+]

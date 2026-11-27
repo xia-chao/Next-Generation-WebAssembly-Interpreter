@@ -1,0 +1,1 @@
+(module (func $f (param i32 i32 i32 i32 i32 i32 i32 i32) (result i32) local.get 0 local.get 1 local.get 2 local.get 3 local.get 4 local.get 5 local.get 6 local.get 7 i32.add i32.add i32.add i32.add i32.add i32.add i32.add) (func (export "run") (param i32) (result i32) local.get 0 local.get 0 local.get 0 local.get 0 local.get 0 local.get 0 local.get 0 local.get 0 return_call $f))

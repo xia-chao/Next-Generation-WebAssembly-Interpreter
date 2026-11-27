@@ -1,0 +1,5 @@
+# 固定编译器，避免实验随 stable 更新而漂移。
+[toolchain]
+channel = "1.98.1"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "function-branch",
+      "path": "corpus/performance/function-branch.wat",
+      "argument": 42,
+      "expected": 42
+    },
+    {
+      "id": "control-loop",
+      "path": "corpus/performance/control-loop.wat",
+      "argument": 128,
+      "expected": 128
+    },
+    {
+      "id": "locals",
+      "path": "corpus/performance/locals.wat",
+      "argument": 42,
+      "expected": 42
+    },
+    {
+      "id": "leaf",
+      "path": "corpus/performance/leaf.wat",
+      "argument": 41,
+      "expected": 42
+    },
+    {
+      "id": "leaf-loop",
+      "path": "corpus/performance/leaf-loop.wat",
+      "argument": 128,
+      "expected": 8128
+    },
+    {
+      "id": "direct-call",
+      "path": "corpus/performance/direct-call.wat",
+      "argument": 41,
+      "expected": 42
+    },
+    {
+      "id": "recursive",
+      "path": "corpus/performance/recursive.wat",
+      "argument": 16,
+      "expected": 16
+    },
+    {
+      "id": "tail-recursive",
+      "path": "corpus/performance/tail-recursive.wat",
+      "argument": 64,
+      "expected": 42
+    },
+    {
+      "id": "operand-eight",
+      "path": "corpus/performance/operand-eight.wat",
+      "argument": 0,
+      "expected": 36
+    },
+    {
+      "id": "void-call",
+      "path": "corpus/performance/void-call.wat",
+      "argument": 0,
+      "expected": 42
+    },
+    {
+      "id": "exports-many",
+      "path": "corpus/performance/exports-many.wat",
+      "argument": 41,
+      "expected": 42
+    },
+    {
+      "id": "exports-alternating",
+      "path": "corpus/performance/exports-many.wat",
+      "argument": 41,
+      "expected": 42,
+      "alternate_export": "alternate"
+    },
+    {
+      "id": "tail-prefix",
+      "path": "corpus/performance/tail-prefix.wat",
+      "argument": 41,
+      "expected": 42
+    },
+    {
+      "id": "tail-eight",
+      "path": "corpus/performance/tail-eight.wat",
+      "argument": 41,
+      "expected": 328
+    },
+    {
+      "id": "tail-noargs",
+      "path": "corpus/performance/tail-noargs.wat",
+      "argument": 41,
+      "expected": 42
+    },
+    {
+      "id": "return-prefix",
+      "path": "corpus/performance/return-prefix.wat",
+      "argument": 41,
+      "expected": 141
+    },
+    {
+      "id": "return-multi",
+      "path": "corpus/performance/return-multi.wat",
+      "argument": 41,
+      "expected": 42
+    }
+  ]
+}

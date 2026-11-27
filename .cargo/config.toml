@@ -1,0 +1,4 @@
+# 便捷入口保留 locked，避免无意更新实验依赖。
+[alias]
+lab = "run --locked -p ngwi-lab --"
+lab-release = "run --release --locked -p ngwi-lab --"

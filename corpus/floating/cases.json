@@ -1,0 +1,482 @@
+[
+  {
+    "name": "f32-abs",
+    "wat": "(module (func (export \"run\") (result i32) f32.const -2.5 f32.abs f32.const 2.5 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-neg",
+    "wat": "(module (func (export \"run\") (result i32) f32.const -2.5 f32.neg f32.const 2.5 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-ceil",
+    "wat": "(module (func (export \"run\") (result i32) f32.const -2.5 f32.ceil f32.const -2 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-floor",
+    "wat": "(module (func (export \"run\") (result i32) f32.const -2.5 f32.floor f32.const -3 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-trunc",
+    "wat": "(module (func (export \"run\") (result i32) f32.const -2.5 f32.trunc f32.const -2 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-nearest",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2.5 f32.nearest f32.const 2 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-sqrt",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 4 f32.sqrt f32.const 2 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-add",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2 f32.const 3 f32.add f32.const 5 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-sub",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2 f32.const 3 f32.sub f32.const -1 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-mul",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2 f32.const 3 f32.mul f32.const 6 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-div",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2 f32.const 3 f32.div f32.const 0x1.555556p-1 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-min",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2 f32.const 3 f32.min f32.const 2 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-max",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2 f32.const 3 f32.max f32.const 3 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-copysign",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2 f32.const 3 f32.copysign f32.const 2 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-eq",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2 f32.const 3 f32.eq i32.const 0 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-ne",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2 f32.const 3 f32.ne i32.const 1 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-lt",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2 f32.const 3 f32.lt i32.const 1 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-gt",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2 f32.const 3 f32.gt i32.const 0 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-le",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2 f32.const 3 f32.le i32.const 1 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-ge",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 2 f32.const 3 f32.ge i32.const 0 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-min-signed-zero",
+    "wat": "(module (func (export \"run\") (result i32) f32.const -0 f32.const 0 f32.min i32.reinterpret_f32 i32.const -2147483648 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-max-signed-zero",
+    "wat": "(module (func (export \"run\") (result i32) f32.const -0 f32.const 0 f32.max i32.reinterpret_f32 i32.const 0 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-nearest-negative-zero",
+    "wat": "(module (func (export \"run\") (result i32) f32.const -0.5 f32.nearest i32.reinterpret_f32 i32.const -2147483648 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i32-trunc-f32-s",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 42.9 i32.trunc_f32_s i32.const 42 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i32-trunc_sat-f32-s",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 42.9 i32.trunc_sat_f32_s i32.const 42 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i32-trunc-f32-s-nan",
+    "wat": "(module (func (export \"run\") (result i32) f32.const nan i32.trunc_f32_s drop i32.const 0))",
+    "trap": "invalid conversion to integer"
+  },
+  {
+    "name": "i32-trunc-sat-f32-s-nan",
+    "wat": "(module (func (export \"run\") (result i32) f32.const nan i32.trunc_sat_f32_s i32.const 0 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-convert-i32-s",
+    "wat": "(module (func (export \"run\") (result i32) i32.const 42 f32.convert_i32_s f32.const 42 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i32-trunc-f32-u",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 42.9 i32.trunc_f32_u i32.const 42 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i32-trunc_sat-f32-u",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 42.9 i32.trunc_sat_f32_u i32.const 42 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i32-trunc-f32-u-nan",
+    "wat": "(module (func (export \"run\") (result i32) f32.const nan i32.trunc_f32_u drop i32.const 0))",
+    "trap": "invalid conversion to integer"
+  },
+  {
+    "name": "i32-trunc-sat-f32-u-nan",
+    "wat": "(module (func (export \"run\") (result i32) f32.const nan i32.trunc_sat_f32_u i32.const 0 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-convert-i32-u",
+    "wat": "(module (func (export \"run\") (result i32) i32.const 42 f32.convert_i32_u f32.const 42 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc-f32-s",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 42.9 i64.trunc_f32_s i64.const 42 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc_sat-f32-s",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 42.9 i64.trunc_sat_f32_s i64.const 42 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc-f32-s-nan",
+    "wat": "(module (func (export \"run\") (result i32) f32.const nan i64.trunc_f32_s drop i32.const 0))",
+    "trap": "invalid conversion to integer"
+  },
+  {
+    "name": "i64-trunc-sat-f32-s-nan",
+    "wat": "(module (func (export \"run\") (result i32) f32.const nan i64.trunc_sat_f32_s i64.const 0 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-convert-i64-s",
+    "wat": "(module (func (export \"run\") (result i32) i64.const 42 f32.convert_i64_s f32.const 42 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc-f32-u",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 42.9 i64.trunc_f32_u i64.const 42 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc_sat-f32-u",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 42.9 i64.trunc_sat_f32_u i64.const 42 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc-f32-u-nan",
+    "wat": "(module (func (export \"run\") (result i32) f32.const nan i64.trunc_f32_u drop i32.const 0))",
+    "trap": "invalid conversion to integer"
+  },
+  {
+    "name": "i64-trunc-sat-f32-u-nan",
+    "wat": "(module (func (export \"run\") (result i32) f32.const nan i64.trunc_sat_f32_u i64.const 0 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-convert-i64-u",
+    "wat": "(module (func (export \"run\") (result i32) i64.const 42 f32.convert_i64_u f32.const 42 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-reinterpret-roundtrip",
+    "wat": "(module (func (export \"run\") (result i32) i32.const 42 f32.reinterpret_i32 i32.reinterpret_f32 i32.const 42 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-abs",
+    "wat": "(module (func (export \"run\") (result i32) f64.const -2.5 f64.abs f64.const 2.5 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-neg",
+    "wat": "(module (func (export \"run\") (result i32) f64.const -2.5 f64.neg f64.const 2.5 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-ceil",
+    "wat": "(module (func (export \"run\") (result i32) f64.const -2.5 f64.ceil f64.const -2 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-floor",
+    "wat": "(module (func (export \"run\") (result i32) f64.const -2.5 f64.floor f64.const -3 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-trunc",
+    "wat": "(module (func (export \"run\") (result i32) f64.const -2.5 f64.trunc f64.const -2 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-nearest",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2.5 f64.nearest f64.const 2 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-sqrt",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 4 f64.sqrt f64.const 2 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-add",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2 f64.const 3 f64.add f64.const 5 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-sub",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2 f64.const 3 f64.sub f64.const -1 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-mul",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2 f64.const 3 f64.mul f64.const 6 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-div",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2 f64.const 3 f64.div f64.const 0x1.5555555555555p-1 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-min",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2 f64.const 3 f64.min f64.const 2 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-max",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2 f64.const 3 f64.max f64.const 3 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-copysign",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2 f64.const 3 f64.copysign f64.const 2 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-eq",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2 f64.const 3 f64.eq i32.const 0 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-ne",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2 f64.const 3 f64.ne i32.const 1 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-lt",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2 f64.const 3 f64.lt i32.const 1 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-gt",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2 f64.const 3 f64.gt i32.const 0 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-le",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2 f64.const 3 f64.le i32.const 1 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-ge",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 2 f64.const 3 f64.ge i32.const 0 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-min-signed-zero",
+    "wat": "(module (func (export \"run\") (result i32) f64.const -0 f64.const 0 f64.min i64.reinterpret_f64 i64.const -9223372036854775808 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-max-signed-zero",
+    "wat": "(module (func (export \"run\") (result i32) f64.const -0 f64.const 0 f64.max i64.reinterpret_f64 i64.const 0 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-nearest-negative-zero",
+    "wat": "(module (func (export \"run\") (result i32) f64.const -0.5 f64.nearest i64.reinterpret_f64 i64.const -9223372036854775808 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i32-trunc-f64-s",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 42.9 i32.trunc_f64_s i32.const 42 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i32-trunc_sat-f64-s",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 42.9 i32.trunc_sat_f64_s i32.const 42 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i32-trunc-f64-s-nan",
+    "wat": "(module (func (export \"run\") (result i32) f64.const nan i32.trunc_f64_s drop i32.const 0))",
+    "trap": "invalid conversion to integer"
+  },
+  {
+    "name": "i32-trunc-sat-f64-s-nan",
+    "wat": "(module (func (export \"run\") (result i32) f64.const nan i32.trunc_sat_f64_s i32.const 0 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-convert-i32-s",
+    "wat": "(module (func (export \"run\") (result i32) i32.const 42 f64.convert_i32_s f64.const 42 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i32-trunc-f64-u",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 42.9 i32.trunc_f64_u i32.const 42 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i32-trunc_sat-f64-u",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 42.9 i32.trunc_sat_f64_u i32.const 42 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i32-trunc-f64-u-nan",
+    "wat": "(module (func (export \"run\") (result i32) f64.const nan i32.trunc_f64_u drop i32.const 0))",
+    "trap": "invalid conversion to integer"
+  },
+  {
+    "name": "i32-trunc-sat-f64-u-nan",
+    "wat": "(module (func (export \"run\") (result i32) f64.const nan i32.trunc_sat_f64_u i32.const 0 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-convert-i32-u",
+    "wat": "(module (func (export \"run\") (result i32) i32.const 42 f64.convert_i32_u f64.const 42 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc-f64-s",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 42.9 i64.trunc_f64_s i64.const 42 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc_sat-f64-s",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 42.9 i64.trunc_sat_f64_s i64.const 42 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc-f64-s-nan",
+    "wat": "(module (func (export \"run\") (result i32) f64.const nan i64.trunc_f64_s drop i32.const 0))",
+    "trap": "invalid conversion to integer"
+  },
+  {
+    "name": "i64-trunc-sat-f64-s-nan",
+    "wat": "(module (func (export \"run\") (result i32) f64.const nan i64.trunc_sat_f64_s i64.const 0 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-convert-i64-s",
+    "wat": "(module (func (export \"run\") (result i32) i64.const 42 f64.convert_i64_s f64.const 42 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc-f64-u",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 42.9 i64.trunc_f64_u i64.const 42 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc_sat-f64-u",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 42.9 i64.trunc_sat_f64_u i64.const 42 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc-f64-u-nan",
+    "wat": "(module (func (export \"run\") (result i32) f64.const nan i64.trunc_f64_u drop i32.const 0))",
+    "trap": "invalid conversion to integer"
+  },
+  {
+    "name": "i64-trunc-sat-f64-u-nan",
+    "wat": "(module (func (export \"run\") (result i32) f64.const nan i64.trunc_sat_f64_u i64.const 0 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-convert-i64-u",
+    "wat": "(module (func (export \"run\") (result i32) i64.const 42 f64.convert_i64_u f64.const 42 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-reinterpret-roundtrip",
+    "wat": "(module (func (export \"run\") (result i32) i64.const 42 f64.reinterpret_i64 i64.reinterpret_f64 i64.const 42 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-demote-f64",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 1.5 f32.demote_f64 f32.const 1.5 f32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f64-promote-f32",
+    "wat": "(module (func (export \"run\") (result i32) f32.const 1.5 f64.promote_f32 f64.const 1.5 f64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-convert-i64-no-double-rounding",
+    "wat": "(module (func (export \"run\") (result i32) i64.const 4611686293305294849 f32.convert_i64_u i32.reinterpret_f32 i32.const 1585446913 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-demote-subnormal-half-even",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 0x1p-150 f32.demote_f64 i32.reinterpret_f32 i32.const 0 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "f32-demote-subnormal-round-up",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 0x1.8p-149 f32.demote_f64 i32.reinterpret_f32 i32.const 2 i32.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc-f64-unsigned-upper",
+    "wat": "(module (func (export \"run\") (result i32) f64.const 0x1p64 i64.trunc_f64_u drop i32.const 0))",
+    "trap": "integer overflow"
+  },
+  {
+    "name": "i64-trunc-f64-signed-min",
+    "wat": "(module (func (export \"run\") (result i32) f64.const -0x1p63 i64.trunc_f64_s i64.const -9223372036854775808 i64.eq))",
+    "expected": "[I32(1)]"
+  },
+  {
+    "name": "i64-trunc-f64-unsigned-negative-fraction",
+    "wat": "(module (func (export \"run\") (result i32) f64.const -0.9 i64.trunc_f64_u i64.const 0 i64.eq))",
+    "expected": "[I32(1)]"
+  }
+]

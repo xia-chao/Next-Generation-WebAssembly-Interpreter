@@ -1,0 +1,1756 @@
+{
+  "mapping_granularity": 16384,
+  "limits": {
+    "fuel": 100000,
+    "max_call_depth": 64,
+    "max_stack_values": 100
+  },
+  "programs": [
+    {
+      "name": "promote",
+      "source": "(module (func $f (export \"run\") (param i32) (result i32) local.get 0 i32.const 1 i32.add) (export \"alias\" (func $f)))",
+      "policy": {
+        "successful_calls_before_compile": 2,
+        "max_compile_attempts": 2,
+        "max_function_code_bytes": 262144,
+        "max_resident_mapped_bytes": 32768
+      },
+      "observations": [
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(3)]"
+          },
+          "argument": 2,
+          "call": 0,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 1,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 1,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(3)]"
+          },
+          "argument": 2,
+          "call": 1,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "alias",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 2,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 2,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(3)]"
+          },
+          "argument": 2,
+          "call": 2,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: Published, outcome: Returned })",
+          "code_bytes": 260,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 1,
+          "state": "Native",
+          "successes": 3,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "Published",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(3)]"
+          },
+          "argument": 2,
+          "call": 3,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 260,
+          "compile_attempts": 1,
+          "export": "alias",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 2,
+          "state": "Native",
+          "successes": 4,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "message": "resource limit exceeded: fuel",
+            "status": "error"
+          },
+          "argument": 2,
+          "call": 4,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: NotAttempted, outcome: Failed })",
+          "code_bytes": 260,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 0,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 3,
+          "state": "Native",
+          "successes": 4,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Failed"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(3)]"
+          },
+          "argument": 2,
+          "call": 5,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 260,
+          "compile_attempts": 1,
+          "export": "alias",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 4,
+          "state": "Native",
+          "successes": 5,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(3)]"
+          },
+          "argument": 2,
+          "call": 6,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 260,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 5,
+          "state": "Native",
+          "successes": 6,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(3)]"
+          },
+          "argument": 2,
+          "call": 7,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 260,
+          "compile_attempts": 1,
+          "export": "alias",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 6,
+          "state": "Native",
+          "successes": 7,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        }
+      ]
+    },
+    {
+      "name": "stateful",
+      "source": "(module (global $g (mut i32) (i32.const 0)) (func $start i32.const 50 global.set $g) (start $start) (func (export \"run\") (param i32) (result i32) global.get $g i32.const 1 i32.add global.set $g global.get $g))",
+      "policy": {
+        "successful_calls_before_compile": 2,
+        "max_compile_attempts": 2,
+        "max_function_code_bytes": 262144,
+        "max_resident_mapped_bytes": 32768
+      },
+      "observations": [
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(51)]"
+          },
+          "argument": 2,
+          "call": 0,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 1,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 1,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(52)]"
+          },
+          "argument": 2,
+          "call": 1,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 2,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 2,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(53)]"
+          },
+          "argument": 2,
+          "call": 2,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: Rejected(Ineligible), outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 3,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(Ineligible)",
+          "successes": 3,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "Rejected(Ineligible)",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(54)]"
+          },
+          "argument": 2,
+          "call": 3,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 4,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(Ineligible)",
+          "successes": 4,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(55)]"
+          },
+          "argument": 2,
+          "call": 4,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 5,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(Ineligible)",
+          "successes": 5,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(56)]"
+          },
+          "argument": 2,
+          "call": 5,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 6,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(Ineligible)",
+          "successes": 6,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(57)]"
+          },
+          "argument": 2,
+          "call": 6,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 7,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(Ineligible)",
+          "successes": 7,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(58)]"
+          },
+          "argument": 2,
+          "call": 7,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 8,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(Ineligible)",
+          "successes": 8,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        }
+      ]
+    },
+    {
+      "name": "div",
+      "source": "(module (func (export \"run\") (param i32) (result i32) i32.const 20 local.get 0 i32.div_s))",
+      "policy": {
+        "successful_calls_before_compile": 2,
+        "max_compile_attempts": 2,
+        "max_function_code_bytes": 262144,
+        "max_resident_mapped_bytes": 32768
+      },
+      "observations": [
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(10)]"
+          },
+          "argument": 2,
+          "call": 0,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 1,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 1,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(10)]"
+          },
+          "argument": 2,
+          "call": 1,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 2,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 2,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(10)]"
+          },
+          "argument": 2,
+          "call": 2,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: Published, outcome: Returned })",
+          "code_bytes": 320,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 1,
+          "state": "Native",
+          "successes": 3,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "Published",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "message": "integer division by zero in function 0 at byte 38",
+            "status": "error"
+          },
+          "argument": 0,
+          "call": 3,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: NotAttempted, outcome: Failed })",
+          "code_bytes": 320,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 2,
+          "state": "Native",
+          "successes": 3,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Failed"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(10)]"
+          },
+          "argument": 2,
+          "call": 4,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 320,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 3,
+          "state": "Native",
+          "successes": 4,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(10)]"
+          },
+          "argument": 2,
+          "call": 5,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 320,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 4,
+          "state": "Native",
+          "successes": 5,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(10)]"
+          },
+          "argument": 2,
+          "call": 6,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 320,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 5,
+          "state": "Native",
+          "successes": 6,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(10)]"
+          },
+          "argument": 2,
+          "call": 7,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 320,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 6,
+          "state": "Native",
+          "successes": 7,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        }
+      ]
+    },
+    {
+      "name": "mapping-budget",
+      "source": "(module (func (export \"run\") (param i32) (result i32) local.get 0))",
+      "policy": {
+        "successful_calls_before_compile": 2,
+        "max_compile_attempts": 2,
+        "max_function_code_bytes": 262144,
+        "max_resident_mapped_bytes": 16383
+      },
+      "observations": [
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 0,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 1,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 1,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 1,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 2,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 2,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 2,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: Rejected(ResidentMappingBudget), outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 3,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(ResidentMappingBudget)",
+          "successes": 3,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "Rejected(ResidentMappingBudget)",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 3,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 4,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(ResidentMappingBudget)",
+          "successes": 4,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 4,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 5,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(ResidentMappingBudget)",
+          "successes": 5,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 5,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 6,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(ResidentMappingBudget)",
+          "successes": 6,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 6,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 7,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(ResidentMappingBudget)",
+          "successes": 7,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 7,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 8,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(ResidentMappingBudget)",
+          "successes": 8,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        }
+      ]
+    },
+    {
+      "name": "code-budget",
+      "source": "(module (func (export \"run\") (param i32) (result i32) local.get 0))",
+      "policy": {
+        "successful_calls_before_compile": 2,
+        "max_compile_attempts": 2,
+        "max_function_code_bytes": 4,
+        "max_resident_mapped_bytes": 32768
+      },
+      "observations": [
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 0,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 1,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 1,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 1,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 2,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 2,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 2,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: Rejected(CompilationFailed), outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 3,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(CompilationFailed)",
+          "successes": 3,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "Rejected(CompilationFailed)",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 3,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 4,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(CompilationFailed)",
+          "successes": 4,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 4,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 5,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(CompilationFailed)",
+          "successes": 5,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 5,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 6,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(CompilationFailed)",
+          "successes": 6,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 6,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 7,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(CompilationFailed)",
+          "successes": 7,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 7,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 8,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(CompilationFailed)",
+          "successes": 8,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        }
+      ]
+    },
+    {
+      "name": "attempt-budget",
+      "source": "(module (func (export \"run\") (param i32) (result i32) local.get 0))",
+      "policy": {
+        "successful_calls_before_compile": 2,
+        "max_compile_attempts": 0,
+        "max_function_code_bytes": 262144,
+        "max_resident_mapped_bytes": 32768
+      },
+      "observations": [
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 0,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 1,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 1,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 1,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 2,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 2,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 2,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: Rejected(CompileAttemptBudget), outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 3,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(CompileAttemptBudget)",
+          "successes": 3,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "Rejected(CompileAttemptBudget)",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 3,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 4,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(CompileAttemptBudget)",
+          "successes": 4,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 4,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 5,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(CompileAttemptBudget)",
+          "successes": 5,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 5,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 6,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(CompileAttemptBudget)",
+          "successes": 6,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 6,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 7,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(CompileAttemptBudget)",
+          "successes": 7,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 7,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 8,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Rejected(CompileAttemptBudget)",
+          "successes": 8,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        }
+      ]
+    },
+    {
+      "name": "two-functions",
+      "source": "(module (func (export \"run\") (param i32) (result i32) local.get 0) (func (export \"other\") (param i32) (result i32) local.get 0 i32.const 2 i32.add))",
+      "policy": {
+        "successful_calls_before_compile": 2,
+        "max_compile_attempts": 2,
+        "max_function_code_bytes": 262144,
+        "max_resident_mapped_bytes": 16384
+      },
+      "observations": [
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 0,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 1,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 1,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 1,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 2,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 2,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 2,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: Published, outcome: Returned })",
+          "code_bytes": 148,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 1,
+          "state": "Native",
+          "successes": 3,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "Published",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 3,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 148,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 2,
+          "state": "Native",
+          "successes": 4,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(4)]"
+          },
+          "argument": 2,
+          "call": 4,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 148,
+          "compile_attempts": 1,
+          "export": "other",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 3,
+          "mapped_bytes": 16384,
+          "native_calls": 2,
+          "state": "Interpreting",
+          "successes": 1,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(4)]"
+          },
+          "argument": 2,
+          "call": 5,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 148,
+          "compile_attempts": 1,
+          "export": "other",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 4,
+          "mapped_bytes": 16384,
+          "native_calls": 2,
+          "state": "Interpreting",
+          "successes": 2,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(4)]"
+          },
+          "argument": 2,
+          "call": 6,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: Rejected(ResidentMappingBudget), outcome: Returned })",
+          "code_bytes": 148,
+          "compile_attempts": 1,
+          "export": "other",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 5,
+          "mapped_bytes": 16384,
+          "native_calls": 2,
+          "state": "Rejected(ResidentMappingBudget)",
+          "successes": 3,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "Rejected(ResidentMappingBudget)",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(4)]"
+          },
+          "argument": 2,
+          "call": 7,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 148,
+          "compile_attempts": 1,
+          "export": "other",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 6,
+          "mapped_bytes": 16384,
+          "native_calls": 2,
+          "state": "Rejected(ResidentMappingBudget)",
+          "successes": 4,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        }
+      ]
+    },
+    {
+      "name": "coexist",
+      "source": "(module (func (export \"run\") (param i32) (result i32) local.get 0) (func (export \"other\") (param i32) (result i32) local.get 0 i32.const 2 i32.add))",
+      "policy": {
+        "successful_calls_before_compile": 2,
+        "max_compile_attempts": 2,
+        "max_function_code_bytes": 262144,
+        "max_resident_mapped_bytes": 32768
+      },
+      "observations": [
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 0,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 1,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 1,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 1,
+          "choice": "Some(TierInvocation { function: 0, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 0,
+          "compile_attempts": 0,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 2,
+          "mapped_bytes": 0,
+          "native_calls": 0,
+          "state": "Interpreting",
+          "successes": 2,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 2,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: Published, outcome: Returned })",
+          "code_bytes": 148,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 1,
+          "state": "Native",
+          "successes": 3,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "Published",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 3,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 148,
+          "compile_attempts": 1,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 2,
+          "mapped_bytes": 16384,
+          "native_calls": 2,
+          "state": "Native",
+          "successes": 4,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(4)]"
+          },
+          "argument": 2,
+          "call": 4,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 148,
+          "compile_attempts": 1,
+          "export": "other",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 3,
+          "mapped_bytes": 16384,
+          "native_calls": 2,
+          "state": "Interpreting",
+          "successes": 1,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(4)]"
+          },
+          "argument": 2,
+          "call": 5,
+          "choice": "Some(TierInvocation { function: 1, tier: Interpreter, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 148,
+          "compile_attempts": 1,
+          "export": "other",
+          "fuel": 100000,
+          "function_attempts": 0,
+          "interpreted_calls": 4,
+          "mapped_bytes": 16384,
+          "native_calls": 2,
+          "state": "Interpreting",
+          "successes": 2,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Interpreter",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(4)]"
+          },
+          "argument": 2,
+          "call": 6,
+          "choice": "Some(TierInvocation { function: 1, tier: Native, compilation: Published, outcome: Returned })",
+          "code_bytes": 408,
+          "compile_attempts": 2,
+          "export": "other",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 4,
+          "mapped_bytes": 32768,
+          "native_calls": 3,
+          "state": "Native",
+          "successes": 3,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Native",
+            "compilation": "Published",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(4)]"
+          },
+          "argument": 2,
+          "call": 7,
+          "choice": "Some(TierInvocation { function: 1, tier: Native, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 408,
+          "compile_attempts": 2,
+          "export": "other",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 4,
+          "mapped_bytes": 32768,
+          "native_calls": 4,
+          "state": "Native",
+          "successes": 4,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(2)]"
+          },
+          "argument": 2,
+          "call": 8,
+          "choice": "Some(TierInvocation { function: 0, tier: Native, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 408,
+          "compile_attempts": 2,
+          "export": "run",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 4,
+          "mapped_bytes": 32768,
+          "native_calls": 5,
+          "state": "Native",
+          "successes": 5,
+          "choice_fields": {
+            "function": 0,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        },
+        {
+          "actual": {
+            "status": "returned",
+            "values": "[I32(4)]"
+          },
+          "argument": 2,
+          "call": 9,
+          "choice": "Some(TierInvocation { function: 1, tier: Native, compilation: NotAttempted, outcome: Returned })",
+          "code_bytes": 408,
+          "compile_attempts": 2,
+          "export": "other",
+          "fuel": 100000,
+          "function_attempts": 1,
+          "interpreted_calls": 4,
+          "mapped_bytes": 32768,
+          "native_calls": 6,
+          "state": "Native",
+          "successes": 5,
+          "choice_fields": {
+            "function": 1,
+            "tier": "Native",
+            "compilation": "NotAttempted",
+            "outcome": "Returned"
+          }
+        }
+      ]
+    }
+  ]
+}

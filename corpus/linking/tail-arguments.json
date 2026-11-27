@@ -1,0 +1,592 @@
+{
+  "cases": [
+    {
+      "id": "tail-prefix",
+      "modules": [
+        {
+          "id": "m",
+          "wat": "(module (func $f (param i32) (result i32) local.get 0 i32.const 1 i32.add) (func (export \"run\") (param i32) (result i32) i32.const 99 local.get 0 return_call $f))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "m",
+          "instance": "m"
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 0
+          },
+          "expect": {
+            "error": "fuel"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 2
+          },
+          "expect": {
+            "error": "fuel"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 6
+          },
+          "expect": {
+            "error": "fuel"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 7
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 25
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 100
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "max_stack_values": 0
+          },
+          "expect": {
+            "error": "Resource(\"operand values\")"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "max_stack_values": 1
+          },
+          "expect": {
+            "error": "Resource(\"operand values\")"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "max_stack_values": 2
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "max_stack_values": 8
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tail-eight",
+      "modules": [
+        {
+          "id": "m",
+          "wat": "(module (func $f (param i32 i32 i32 i32 i32 i32 i32 i32) (result i32) local.get 0 local.get 1 local.get 2 local.get 3 local.get 4 local.get 5 local.get 6 local.get 7 i32.add i32.add i32.add i32.add i32.add i32.add i32.add) (func (export \"run\") (param i32) (result i32) local.get 0 local.get 0 local.get 0 local.get 0 local.get 0 local.get 0 local.get 0 local.get 0 return_call $f))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "m",
+          "instance": "m"
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 0
+          },
+          "expect": {
+            "error": "fuel"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 2
+          },
+          "expect": {
+            "error": "fuel"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 6
+          },
+          "expect": {
+            "error": "fuel"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 7
+          },
+          "expect": {
+            "error": "fuel"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 25
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 328
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 100
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 328
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "max_stack_values": 0
+          },
+          "expect": {
+            "error": "Resource(\"operand values\")"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "max_stack_values": 1
+          },
+          "expect": {
+            "error": "Resource(\"operand values\")"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "max_stack_values": 2
+          },
+          "expect": {
+            "error": "Resource(\"operand values\")"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "max_stack_values": 8
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 328
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tail-noargs",
+      "modules": [
+        {
+          "id": "m",
+          "wat": "(module (func $f (result i32) i32.const 42) (func (export \"run\") (param i32) (result i32) return_call $f))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "m",
+          "instance": "m"
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 0
+          },
+          "expect": {
+            "error": "fuel"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 2
+          },
+          "expect": {
+            "error": "fuel"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 6
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 7
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 25
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 100
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "max_stack_values": 0
+          },
+          "expect": {
+            "error": "Resource(\"operand values\")"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "max_stack_values": 1
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "max_stack_values": 2
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "m",
+          "export": "run",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "max_stack_values": 8
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

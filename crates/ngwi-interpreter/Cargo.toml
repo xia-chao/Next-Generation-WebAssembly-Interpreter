@@ -1,0 +1,33 @@
+[package]
+name = "ngwi-interpreter"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Independent specification-driven WebAssembly interpreter"
+
+[features]
+register-interpreter = []
+native-jit = ["dep:ngwi-native"]
+
+[dependencies]
+wasmparser = "=0.261.0"
+thiserror.workspace = true
+ngwi-native = { path = "../ngwi-native", optional = true }
+
+[dev-dependencies]
+ngwi-logger.workspace = true
+wat.workspace = true
+serde_json.workspace = true
+wast = "=261.0.0"
+
+[lints]
+workspace = true
+
+[[example]]
+name = "native"
+required-features = ["native-jit"]
+
+[[example]]
+name = "adaptive"
+required-features = ["native-jit"]

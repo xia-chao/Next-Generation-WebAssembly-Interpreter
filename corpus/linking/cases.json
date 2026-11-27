@@ -1,0 +1,883 @@
+{
+  "schema_version": 1,
+  "kind": "store_scenarios",
+  "source": "Independent cases derived from fixed Core 3.0 contracts; not executed yet.",
+  "cases": [
+    {
+      "id": "function-import-and-reexport-identity",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (func (export \"inc\") (param i32) (result i32) local.get 0 i32.const 9 i32.add))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (import \"p\" \"inc\" (func $inc (param i32) (result i32))) (export \"alias\" (func $inc)) (func (export \"run\") (result i32) i32.const 4 call $inc))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p"
+        },
+        {
+          "op": "register",
+          "instance": "p",
+          "name": "p"
+        },
+        {
+          "op": "instantiate",
+          "module": "c",
+          "instance": "c"
+        },
+        {
+          "op": "invoke",
+          "instance": "c",
+          "export": "run",
+          "args": [],
+          "expect": {
+            "values": [
+              {
+                "i32": 13
+              }
+            ]
+          }
+        },
+        {
+          "op": "compare_exports_identity",
+          "left": {
+            "instance": "p",
+            "export": "inc"
+          },
+          "right": {
+            "instance": "c",
+            "export": "alias"
+          },
+          "expect": {
+            "same": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mutable-global-import-shares-state",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (global $g (export \"g\") (mut i32) (i32.const 5)) (func (export \"read\") (result i32) global.get $g))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (import \"p\" \"g\" (global $g (mut i32))) (export \"alias\" (global $g)) (func (export \"add\") (result i32) global.get $g i32.const 6 i32.add global.set $g global.get $g))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p"
+        },
+        {
+          "op": "register",
+          "instance": "p",
+          "name": "p"
+        },
+        {
+          "op": "instantiate",
+          "module": "c",
+          "instance": "c"
+        },
+        {
+          "op": "invoke",
+          "instance": "c",
+          "export": "add",
+          "args": [],
+          "expect": {
+            "values": [
+              {
+                "i32": 11
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "read",
+          "args": [],
+          "expect": {
+            "values": [
+              {
+                "i32": 11
+              }
+            ]
+          }
+        },
+        {
+          "op": "compare_exports_identity",
+          "left": {
+            "instance": "p",
+            "export": "g"
+          },
+          "right": {
+            "instance": "c",
+            "export": "alias"
+          },
+          "expect": {
+            "same": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "memory-alias-copy-overlap",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (memory (export \"m\") 1) (data (i32.const 0) \"\\01\\02\\03\\04\") (func (export \"read\") (param i32) (result i32) local.get 0 i32.load8_u))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (import \"p\" \"m\" (memory $a 1)) (import \"p\" \"m\" (memory $b 1)) (func (export \"copy\") i32.const 1 i32.const 0 i32.const 3 memory.copy $a $b))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p"
+        },
+        {
+          "op": "register",
+          "instance": "p",
+          "name": "p"
+        },
+        {
+          "op": "instantiate",
+          "module": "c",
+          "instance": "c"
+        },
+        {
+          "op": "invoke",
+          "instance": "c",
+          "export": "copy",
+          "args": []
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "read",
+          "args": [
+            {
+              "i32": 1
+            }
+          ],
+          "expect": {
+            "values": [
+              {
+                "i32": 1
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "read",
+          "args": [
+            {
+              "i32": 2
+            }
+          ],
+          "expect": {
+            "values": [
+              {
+                "i32": 2
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "read",
+          "args": [
+            {
+              "i32": 3
+            }
+          ],
+          "expect": {
+            "values": [
+              {
+                "i32": 3
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "table-alias-copy-overlap",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (type $t (func (result i32))) (table (export \"t\") 3 funcref) (func $a (type $t) i32.const 31) (func $b (type $t) i32.const 47) (elem (i32.const 0) $a $b) (func (export \"read\") (param i32) (result i32) local.get 0 call_indirect (type $t)))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (import \"p\" \"t\" (table $a 3 funcref)) (import \"p\" \"t\" (table $b 3 funcref)) (func (export \"copy\") i32.const 1 i32.const 0 i32.const 2 table.copy $a $b))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p"
+        },
+        {
+          "op": "register",
+          "instance": "p",
+          "name": "p"
+        },
+        {
+          "op": "instantiate",
+          "module": "c",
+          "instance": "c"
+        },
+        {
+          "op": "invoke",
+          "instance": "c",
+          "export": "copy",
+          "args": []
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "read",
+          "args": [
+            {
+              "i32": 1
+            }
+          ],
+          "expect": {
+            "values": [
+              {
+                "i32": 31
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "read",
+          "args": [
+            {
+              "i32": 2
+            }
+          ],
+          "expect": {
+            "values": [
+              {
+                "i32": 47
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "tag-generativity-and-imported-identity",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (tag (export \"t\")))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (import \"a\" \"t\" (tag $a)) (import \"b\" \"t\" (tag $b)) (func (export \"run\") (result i32) (block $caught (try_table (catch $a $caught) (throw $b))) i32.const 19))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "a"
+        },
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "b"
+        },
+        {
+          "op": "register",
+          "instance": "a",
+          "name": "a"
+        },
+        {
+          "op": "register",
+          "instance": "b",
+          "name": "b"
+        },
+        {
+          "op": "compare_exports_identity",
+          "left": {
+            "instance": "a",
+            "export": "t"
+          },
+          "right": {
+            "instance": "b",
+            "export": "t"
+          },
+          "expect": {
+            "same": false
+          }
+        },
+        {
+          "op": "instantiate",
+          "module": "c",
+          "instance": "c"
+        },
+        {
+          "op": "invoke",
+          "instance": "c",
+          "export": "run",
+          "args": [],
+          "expect": {
+            "error": "uncaught_exception"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tag-alias-catches-cross-instance",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (tag $t (export \"t\") (param i32)) (func (export \"raise\") i32.const 28 throw $t))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (import \"p\" \"t\" (tag $t (param i32))) (import \"p\" \"raise\" (func $raise)) (func (export \"run\") (result i32) (block $caught (result i32) (try_table (catch $t $caught) (call $raise)) i32.const -1)))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p"
+        },
+        {
+          "op": "register",
+          "instance": "p",
+          "name": "p"
+        },
+        {
+          "op": "instantiate",
+          "module": "c",
+          "instance": "c"
+        },
+        {
+          "op": "invoke",
+          "instance": "c",
+          "export": "run",
+          "args": [],
+          "expect": {
+            "values": [
+              {
+                "i32": 28
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "equivalent-recursive-types-cross-module",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (rec (type $a (struct (field i32) (field (ref null $b)))) (type $b (array (mut (ref null $a))))) (func (export \"new\") (result (ref $a)) i32.const 73 ref.null $b struct.new $a))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (rec (type $a (struct (field i32) (field (ref null $b)))) (type $b (array (mut (ref null $a))))) (import \"p\" \"new\" (func $new (result (ref $a)))) (func (export \"read\") (result i32) call $new struct.get $a 0))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p"
+        },
+        {
+          "op": "register",
+          "instance": "p",
+          "name": "p"
+        },
+        {
+          "op": "instantiate",
+          "module": "c",
+          "instance": "c"
+        },
+        {
+          "op": "invoke",
+          "instance": "c",
+          "export": "read",
+          "args": [],
+          "expect": {
+            "values": [
+              {
+                "i32": 73
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "packed-field-type-mismatch-links-before-write",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (type $s (struct (field i8))) (memory (export \"m\") 1) (func (export \"new\") (result (ref $s)) i32.const 1 struct.new $s) (func (export \"read\") (result i32) i32.const 0 i32.load8_u))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (type $s (struct (field i16))) (import \"p\" \"m\" (memory 1)) (import \"p\" \"new\" (func (result (ref $s)))) (data (i32.const 0) \"\\55\"))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p"
+        },
+        {
+          "op": "register",
+          "instance": "p",
+          "name": "p"
+        },
+        {
+          "op": "instantiate",
+          "module": "c",
+          "instance": "c",
+          "expect": {
+            "error": "link_error"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "read",
+          "args": [],
+          "expect": {
+            "values": [
+              {
+                "i32": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "later-active-data-trap-keeps-earlier-write",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (memory (export \"m\") 1) (func (export \"read\") (result i32) i32.const 7 i32.load8_u))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (import \"p\" \"m\" (memory 1)) (data (i32.const 7) \"\\5a\") (data (i32.const 65536) \"\\01\"))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p"
+        },
+        {
+          "op": "register",
+          "instance": "p",
+          "name": "p"
+        },
+        {
+          "op": "instantiate",
+          "module": "c",
+          "instance": "c",
+          "expect": {
+            "trap": "MemoryOutOfBounds"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "read",
+          "args": [],
+          "expect": {
+            "values": [
+              {
+                "i32": 90
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "later-active-element-trap-keeps-leaked-function",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (type $t (func (result i32))) (table (export \"t\") 1 funcref) (func (export \"read\") (result i32) i32.const 0 call_indirect (type $t)))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (import \"p\" \"t\" (table 1 funcref)) (global $g i32 (i32.const 64)) (func $f (result i32) global.get $g) (elem (i32.const 0) $f) (elem (i32.const 1) $f))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p"
+        },
+        {
+          "op": "register",
+          "instance": "p",
+          "name": "p"
+        },
+        {
+          "op": "instantiate",
+          "module": "c",
+          "instance": "c",
+          "expect": {
+            "trap": "TableOutOfBounds"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "read",
+          "args": [],
+          "expect": {
+            "values": [
+              {
+                "i32": 64
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "start-trap-keeps-global-memory-leaked-function",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (type $t (func (result i32))) (global $g (export \"g\") (mut i32) (i32.const 2)) (memory (export \"m\") 1) (table (export \"t\") 1 funcref) (func (export \"readg\") (result i32) global.get $g) (func (export \"readm\") (result i32) i32.const 9 i32.load8_u) (func (export \"readf\") (result i32) i32.const 0 call_indirect (type $t)))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (import \"p\" \"g\" (global $g (mut i32))) (import \"p\" \"m\" (memory 1)) (import \"p\" \"t\" (table 1 funcref)) (global $own i32 (i32.const 82)) (func $f (result i32) global.get $own) (elem (i32.const 0) $f) (func $start i32.const 17 global.set $g i32.const 9 i32.const 44 i32.store8 unreachable) (start $start))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p"
+        },
+        {
+          "op": "register",
+          "instance": "p",
+          "name": "p"
+        },
+        {
+          "op": "instantiate",
+          "module": "c",
+          "instance": "c",
+          "expect": {
+            "trap": "Unreachable"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "readg",
+          "args": [],
+          "expect": {
+            "values": [
+              {
+                "i32": 17
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "readm",
+          "args": [],
+          "expect": {
+            "values": [
+              {
+                "i32": 44
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "readf",
+          "args": [],
+          "expect": {
+            "values": [
+              {
+                "i32": 82
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "passive-data-drop-is-instance-private",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (memory 1) (data $d \"\\2a\") (func (export \"drop\") data.drop $d) (func (export \"init\") (result i32) i32.const 0 i32.const 0 i32.const 1 memory.init $d i32.const 0 i32.load8_u))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "a"
+        },
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "b"
+        },
+        {
+          "op": "invoke",
+          "instance": "a",
+          "export": "drop",
+          "args": []
+        },
+        {
+          "op": "invoke",
+          "instance": "b",
+          "export": "init",
+          "args": [],
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "a",
+          "export": "init",
+          "args": [],
+          "expect": {
+            "trap": "MemoryOutOfBounds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "different-stores-reject-external-address",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (func (export \"f\") (result i32) i32.const 1))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (import \"x\" \"f\" (func (result i32))))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "create_store",
+          "store": "left"
+        },
+        {
+          "op": "create_store",
+          "store": "right"
+        },
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p",
+          "store": "left"
+        },
+        {
+          "op": "instantiate_with_externals",
+          "store": "right",
+          "module": "c",
+          "instance": "c",
+          "imports": [
+            {
+              "instance": "p",
+              "export": "f"
+            }
+          ],
+          "expect": {
+            "error": "foreign_store"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cross-instance-call-restores-context",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (type $t (func (param i32) (result i32))) (table (export \"t\") 1 funcref) (func (export \"route\") (type $t) local.get 0 i32.const 0 call_indirect (type $t)))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (type $t (func (param i32) (result i32))) (import \"p\" \"t\" (table 1 funcref)) (import \"p\" \"route\" (func $route (type $t))) (func $again (export \"run\") (type $t) local.get 0 i32.eqz if (result i32) i32.const 23 else local.get 0 i32.const 1 i32.sub call $route end) (elem (i32.const 0) $again))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p"
+        },
+        {
+          "op": "register",
+          "instance": "p",
+          "name": "p"
+        },
+        {
+          "op": "instantiate",
+          "module": "c",
+          "instance": "c"
+        },
+        {
+          "op": "invoke",
+          "instance": "c",
+          "export": "run",
+          "args": [
+            {
+              "i32": 50
+            }
+          ],
+          "limits": {
+            "fuel": 500000,
+            "max_call_depth": 200,
+            "max_stack_values": 1000
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 23
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "c",
+          "export": "run",
+          "args": [
+            {
+              "i32": 50
+            }
+          ],
+          "limits": {
+            "fuel": 5,
+            "max_call_depth": 200,
+            "max_stack_values": 1000
+          },
+          "expect": {
+            "error": "fuel"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cross-instance-tail-shares-fuel",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (type $t (func (param i32) (result i32))) (table (export \"t\") 1 funcref) (func (export \"route\") (type $t) local.get 0 i32.const 0 return_call_indirect (type $t)))"
+        },
+        {
+          "id": "c",
+          "wat": "(module (type $t (func (param i32) (result i32))) (import \"p\" \"t\" (table 1 funcref)) (import \"p\" \"route\" (func $route (type $t))) (func $again (export \"run\") (type $t) local.get 0 i32.eqz if (result i32) i32.const 23 else local.get 0 i32.const 1 i32.sub return_call $route end) (elem (i32.const 0) $again))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p"
+        },
+        {
+          "op": "register",
+          "instance": "p",
+          "name": "p"
+        },
+        {
+          "op": "instantiate",
+          "module": "c",
+          "instance": "c"
+        },
+        {
+          "op": "invoke",
+          "instance": "c",
+          "export": "run",
+          "args": [
+            {
+              "i32": 10000
+            }
+          ],
+          "limits": {
+            "fuel": 500000,
+            "max_call_depth": 2,
+            "max_stack_values": 1000
+          },
+          "expect": {
+            "values": [
+              {
+                "i32": 23
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "c",
+          "export": "run",
+          "args": [
+            {
+              "i32": 10000
+            }
+          ],
+          "limits": {
+            "fuel": 5,
+            "max_call_depth": 2,
+            "max_stack_values": 1000
+          },
+          "expect": {
+            "error": "fuel"
+          }
+        }
+      ]
+    }
+  ]
+}

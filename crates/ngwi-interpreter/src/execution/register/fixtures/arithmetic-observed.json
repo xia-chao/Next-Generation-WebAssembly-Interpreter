@@ -1,0 +1,1102 @@
+[
+  {
+    "operation": "add",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(16)]"
+    }
+  },
+  {
+    "operation": "add",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(2147483647)]"
+    }
+  },
+  {
+    "operation": "add",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(7)]"
+    }
+  },
+  {
+    "operation": "add",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(32)]"
+    }
+  },
+  {
+    "operation": "sub",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(10)]"
+    }
+  },
+  {
+    "operation": "sub",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-2147483647)]"
+    }
+  },
+  {
+    "operation": "sub",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(7)]"
+    }
+  },
+  {
+    "operation": "sub",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-34)]"
+    }
+  },
+  {
+    "operation": "mul",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(39)]"
+    }
+  },
+  {
+    "operation": "mul",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-2147483648)]"
+    }
+  },
+  {
+    "operation": "mul",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "mul",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-33)]"
+    }
+  },
+  {
+    "operation": "div_s",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(4)]"
+    }
+  },
+  {
+    "operation": "div_s",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "message": "integer overflow in function 0 at byte 41",
+      "status": "error"
+    }
+  },
+  {
+    "operation": "div_s",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "message": "integer division by zero in function 0 at byte 41",
+      "status": "error"
+    }
+  },
+  {
+    "operation": "div_s",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "div_u",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(4)]"
+    }
+  },
+  {
+    "operation": "div_u",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "div_u",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "message": "integer division by zero in function 0 at byte 41",
+      "status": "error"
+    }
+  },
+  {
+    "operation": "div_u",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(130150524)]"
+    }
+  },
+  {
+    "operation": "rem_s",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "rem_s",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "rem_s",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "message": "integer division by zero in function 0 at byte 41",
+      "status": "error"
+    }
+  },
+  {
+    "operation": "rem_s",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-1)]"
+    }
+  },
+  {
+    "operation": "rem_u",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "rem_u",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-2147483648)]"
+    }
+  },
+  {
+    "operation": "rem_u",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "message": "integer division by zero in function 0 at byte 41",
+      "status": "error"
+    }
+  },
+  {
+    "operation": "rem_u",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(3)]"
+    }
+  },
+  {
+    "operation": "and",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "and",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-2147483648)]"
+    }
+  },
+  {
+    "operation": "and",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "and",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(33)]"
+    }
+  },
+  {
+    "operation": "or",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(15)]"
+    }
+  },
+  {
+    "operation": "or",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-1)]"
+    }
+  },
+  {
+    "operation": "or",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(7)]"
+    }
+  },
+  {
+    "operation": "or",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-1)]"
+    }
+  },
+  {
+    "operation": "xor",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(14)]"
+    }
+  },
+  {
+    "operation": "xor",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(2147483647)]"
+    }
+  },
+  {
+    "operation": "xor",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(7)]"
+    }
+  },
+  {
+    "operation": "xor",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-34)]"
+    }
+  },
+  {
+    "operation": "shl",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(104)]"
+    }
+  },
+  {
+    "operation": "shl",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "shl",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(7)]"
+    }
+  },
+  {
+    "operation": "shl",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-2)]"
+    }
+  },
+  {
+    "operation": "shr_s",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "shr_s",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-1)]"
+    }
+  },
+  {
+    "operation": "shr_s",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(7)]"
+    }
+  },
+  {
+    "operation": "shr_s",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-1)]"
+    }
+  },
+  {
+    "operation": "shr_u",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "shr_u",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "shr_u",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(7)]"
+    }
+  },
+  {
+    "operation": "shr_u",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(2147483647)]"
+    }
+  },
+  {
+    "operation": "rotl",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(104)]"
+    }
+  },
+  {
+    "operation": "rotl",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1073741824)]"
+    }
+  },
+  {
+    "operation": "rotl",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(7)]"
+    }
+  },
+  {
+    "operation": "rotl",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-1)]"
+    }
+  },
+  {
+    "operation": "rotr",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-1610612735)]"
+    }
+  },
+  {
+    "operation": "rotr",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "rotr",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(7)]"
+    }
+  },
+  {
+    "operation": "rotr",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(-1)]"
+    }
+  },
+  {
+    "operation": "eq",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "eq",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "eq",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "eq",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "ne",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "ne",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "ne",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "ne",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "lt_s",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "lt_s",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "lt_s",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "lt_s",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "lt_u",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "lt_u",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "lt_u",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "lt_u",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "gt_s",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "gt_s",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "gt_s",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "gt_s",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "gt_u",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "gt_u",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "gt_u",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "gt_u",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "le_s",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "le_s",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "le_s",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "le_s",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "le_u",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "le_u",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "le_u",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "le_u",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "ge_s",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "ge_s",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "ge_s",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "ge_s",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "ge_u",
+    "args": [
+      13,
+      3
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "ge_u",
+    "args": [
+      -2147483648,
+      -1
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(0)]"
+    }
+  },
+  {
+    "operation": "ge_u",
+    "args": [
+      7,
+      0
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  },
+  {
+    "operation": "ge_u",
+    "args": [
+      -1,
+      33
+    ],
+    "actual": {
+      "status": "returned",
+      "values": "[I32(1)]"
+    }
+  }
+]

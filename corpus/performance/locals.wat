@@ -1,0 +1,1 @@
+(module (func (export "run") (param $n i32) (result i32) (local $a i32) (local $b i32) (local $c i32) (local $d i32) local.get $n local.get $a i32.add local.get $b i32.add local.get $c i32.add local.get $d i32.add))

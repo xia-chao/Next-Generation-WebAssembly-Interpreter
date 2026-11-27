@@ -1,0 +1,212 @@
+{
+  "cases": [
+    {
+      "id": "dispatch-boundaries",
+      "modules": [
+        {
+          "id": "p",
+          "wat": "(module (func (export \"a\") (param i32) (result i32) local.get 0 i32.const 1 i32.add) (func (export \"b\") (param i32) (result i32) local.get 0 i32.const 2 i32.add) (global (export \"global\") i32 (i32.const 0)))"
+        }
+      ],
+      "steps": [
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "p"
+        },
+        {
+          "op": "instantiate",
+          "module": "p",
+          "instance": "q"
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "a",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "a",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "b",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "expect": {
+            "values": [
+              {
+                "i32": 43
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "b",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "expect": {
+            "values": [
+              {
+                "i32": 43
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "q",
+          "export": "a",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "q",
+          "export": "b",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "expect": {
+            "values": [
+              {
+                "i32": 43
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "a",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "missing",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {},
+          "expect": {
+            "error": "MissingExport(\"missing\")"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "global",
+          "args": [],
+          "limits": {},
+          "expect": {
+            "error": "Signature"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "a",
+          "args": [],
+          "limits": {},
+          "expect": {
+            "error": "Signature"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "a",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {
+            "fuel": 0
+          },
+          "expect": {
+            "error": "fuel"
+          }
+        },
+        {
+          "op": "invoke",
+          "instance": "p",
+          "export": "a",
+          "args": [
+            {
+              "i32": 41
+            }
+          ],
+          "limits": {},
+          "expect": {
+            "values": [
+              {
+                "i32": 42
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
